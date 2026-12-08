@@ -305,7 +305,9 @@ def check_file(root, fname, q):
             bad.append((tag, 'chain ends at a record without a structure of its own'))
         else:
             ends[i] = j
-            if (recs[j]['subtier'], recs[j]['two_program_confirmed'], recs[j]['cert_label']) != (r['subtier'], r['two_program_confirmed'], r['cert_label']):
+            # the first seven characters are 'Tier 2A' or 'Tier 2B'; the rest of the text may differ
+            # where the parent was also run in Magma and the record derived from it was not
+            if (recs[j]['subtier'][:7], recs[j]['two_program_confirmed']) != (r['subtier'][:7], r['two_program_confirmed']):
                 bad.append((tag, 'sub-tier differs from the record the chain ends at'))
     kinds, sub = {}, {}
     for r in recs:

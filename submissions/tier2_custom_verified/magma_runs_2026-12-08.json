@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08",
+  "service": "https://calculator.magma-maths.org (public Magma calculator, limit 300 s CPU per job)",
+  "magma_version": "2.30-1",
+  "what_was_run": "the record's block of magma_scripts/verify_tier2_gf8_parents.m with comment lines removed: length, dimension, rank, MinimumWeight",
+  "note": "These three runs took longer than the 120 s of the Sydney calculator used for Tier 1. No other Tier-2 record has been run in Magma by us; the smallest GF(9) parent [100,12,68]_9 did not finish in 300 s.",
+  "runs": [
+    {
+      "q": 8,
+      "n": 99,
+      "k": 13,
+      "d": 65,
+      "magma_minimum_weight": 65,
+      "magma_seconds": 167.9
+    },
+    {
+      "q": 8,
+      "n": 101,
+      "k": 13,
+      "d": 66,
+      "magma_minimum_weight": 66,
+      "magma_seconds": 144.9
+    },
+    {
+      "q": 8,
+      "n": 108,
+      "k": 13,
+      "d": 72,
+      "magma_minimum_weight": 72,
+      "magma_seconds": 205.2
+    }
+  ],
+  "not_finished": [
+    {
+      "q": 9,
+      "n": 100,
+      "k": 12,
+      "d": 68,
+      "limit_seconds": 300
+    }
+  ]
+}
