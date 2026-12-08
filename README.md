@@ -59,9 +59,13 @@ Full breakdown, mathematical summaries, and headline records live in **[`TECHNIQ
 # 1. Run the zero-dependency integrity, SHA-256, Magma-certificate, and prior-art self-check:
 python verifiers/verify_submissions.py
 
-# 2. Replay Tier-1 records in official Magma (per field or all 337 at once):
+# 2. Replay Tier-1 records in official Magma (fast — all 337 already Magma V2.30-1 PASS):
 magma submissions/tier1_magma_verified/magma_scripts/verify_tier1_gf8.m
 cd submissions/tier1_magma_verified/magma_scripts && magma verify_all_tier1.m
+
+# 3. Separately verify Tier-2 custom-prover records on a local licensed Magma installation:
+magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf9.m
+magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf8.m
 ```
 
 ---

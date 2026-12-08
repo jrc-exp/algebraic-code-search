@@ -8,9 +8,9 @@
 
 | Evidence Tier | Count | Fields | Verification Standard | Submission Target |
 | :--- | :---: | :--- | :--- | :--- |
-| **Tier 1 — Magma Certified** | **337** | `GF(2)`–`GF(9)` (all 7) | Official **Magma V2.30-1** `MinimumWeight` + `NumberOfWords` (`PASS`) | **`codetables.de`**, GitHub, Zenodo |
-| **Tier 2A — Dual-Program Exact Proofs** | **362** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Two zero-shared-code exact provers (AVX-512 BZ + independent staircase/enumerator) | GitHub, Zenodo *(above online Magma 120s limit)* |
-| **Tier 2B — Single-Program GPU/BZ Proofs** | **552** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Bit-sliced RTX 5070 Ti CUDA exact Brouwer–Zimmermann & Ore-ring provers | GitHub, Zenodo *(above online Magma 120s limit)* |
+| **Tier 1 — Magma Certified** | **337** | `GF(2)`–`GF(9)` (all 7) | Official **Magma V2.30-1** `MinimumWeight` + `NumberOfWords` (`PASS`) | **`codetables.de`** (primary `.m` files), GitHub, Zenodo |
+| **Tier 2A — Dual-Program Exact Proofs** | **362** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Two zero-shared-code exact provers (AVX-512 BZ + independent staircase/enumerator) | **`codetables.de`** (separate Tier-2 `.m` files), GitHub, Zenodo |
+| **Tier 2B — Single-Program GPU/BZ Proofs** | **552** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Bit-sliced RTX 5070 Ti CUDA exact Brouwer–Zimmermann & Ore-ring provers | **`codetables.de`** (separate Tier-2 `.m` files), GitHub, Zenodo |
 | **Grand Total (Strictly Unique)** | **1,251** | All 7 fields | `0` overlap with `codetables.de` or 2026 arXiv preprints | — |
 
 ---

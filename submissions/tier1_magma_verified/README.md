@@ -33,6 +33,6 @@ magma magma_scripts/verify_tier1_gf8.m
 cd magma_scripts && magma verify_all_tier1.m
 ```
 
-## Why Higher-Dimension `GF(8)` / `GF(9)` Codes Are Kept Separate
+## Why Higher-Dimension `GF(8)` / `GF(9)` Codes Are Kept in Separate Files
 
-Our additional **914** improvements in `GF(8)` (`k = 13..59`) and `GF(9)` (`k = 12..32`) exceed the public Sydney Magma V2.30-1 online calculator's hard 120-second CPU runtime ceiling and are therefore **excluded from this Tier-1 `codetables.de` submission** and archived separately in [`../tier2_custom_verified/`](../tier2_custom_verified/README.md) with full generator matrices and custom exact-prover documentation.
+Our additional **914** improvements in `GF(8)` (`k = 13..59`) and `GF(9)` (`k = 12..32`) were proven locally by our custom exact bit-sliced AVX-512 and Blackwell CUDA Brouwer–Zimmermann / staircase provers, because they exceed the public Sydney Magma V2.30-1 online calculator's hard 120-second CPU runtime ceiling. They are submitted alongside Tier 1 in **strictly separate files** ([`../tier2_custom_verified/`](../tier2_custom_verified/README.md), including standalone local-Magma scripts `verify_tier2_gf8.m` and `verify_tier2_gf9.m`) so Tier 1 can be verified immediately while Tier 2 is audited separately on a local Magma installation.

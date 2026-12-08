@@ -36,6 +36,16 @@ Rather than reporting unverified heuristic bounds, every code in this archive wa
 - **`GF(8)`:** `ext<GF(2) | x^3 + x + 1>`, digit `0..7` = `c0 + 2*c1 + 4*c2` for `c0 + c1*w + c2*w^2`.
 - **`GF(9)`:** `ext<GF(3) | x^2 + 2*x + 2>` (`t^2 = t + 1`), digit `0..8` = `c0 + 3*c1` for `c0 + c1*t`.
 
-## Call for Independent Local-Magma Audit
+## Ready-to-Run Local-Magma Verification Scripts
 
-Every generator matrix in `tier2_gf8_777.json` and `tier2_gf9_137.json` is self-contained and ready for third-party verification by researchers with local licensed Magma, GAP/GUAVA, or independent GPU provers. Any code promoted via local Magma `MinimumWeight` can be moved cleanly into Tier 1.
+Standalone Magma scripts (using the exact same compact encoding and field polynomials as Tier 1, sorted by `(k, n)` ascending so the lowest-dimension cases just beyond the online 120s boundary verify first) are included in `magma_scripts/`:
+- `magma_scripts/verify_tier2_gf8.m` (`777` codes, `GF(8)`, `k = 13..59`)
+- `magma_scripts/verify_tier2_gf9.m` (`137` codes, `GF(9)`, `k = 12..32`)
+
+```bash
+# On a local licensed Magma installation (separate from the fast Tier-1 scripts):
+magma magma_scripts/verify_tier2_gf9.m
+magma magma_scripts/verify_tier2_gf8.m
+```
+
+Every generator matrix in `tier2_gf8_777.json`, `tier2_gf9_137.json`, and `magma_scripts/` is self-contained and ready for third-party verification by researchers with local licensed Magma, GAP/GUAVA, or independent GPU provers. Any code promoted via local Magma `MinimumWeight` can be moved cleanly into Tier 1.
