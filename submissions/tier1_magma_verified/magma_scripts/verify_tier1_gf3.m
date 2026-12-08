@@ -1,7 +1,7 @@
-// Official Magma V2.30-1 Verification Script — Tier-1 Linear Code Records over GF(3)
+// Magma script for the Tier-1 records over GF(3). Each record passed on the Sydney online calculator (Magma V2.30-1).
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
 // Generated: 2026-12-08 06:19:09
-// Count: 91 strictly unique records exceeding codetables.de and 2026 arXiv prior art
+// Count: 91 records above the codetables.de lower bound and above the 2026 releases we tracked (docs/PRIOR_ART_AND_CREDITS.md)
 // Field representation: GF(3) (digits 0, 1, 2)
 
 F := GF(3);
@@ -850,7 +850,7 @@ assert adm eq 1716;
 printf "PASS #034 [%o,%o,%o]_3 A_d=%o\n", 156, 12, dm, adm;
 passed +:= 1;
 
-// #035 [190, 12, 109]_3 (codetables LB=108, 2026 floor=108, +1) | 9. Extensions of External Published Parents (Credited) | Parent: Public construction in Grassl's tables
+// #035 [190, 12, 109]_3 (codetables LB=108, 2026 floor=108, +1) | 9. Extensions of External Published Parents (Credited)
 s := "100000000000220111021220011101011011110211111210100211020100112022020222002020002121212200202021001002222221201000101202" cat
      "010211210011121221120202212221220020112020220111111120212211222101000201000000000021212212001201221111211222120222200111" cat
      "020212211012022122221120222200200000012022222010110211111002110011102221120200101220001020222210011001202212022221212222" cat

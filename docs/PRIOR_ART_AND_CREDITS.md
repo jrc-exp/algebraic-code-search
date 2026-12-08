@@ -20,10 +20,9 @@ Lower bounds for linear codes are a cumulative effort of several decades. This p
 
 **Caveats on the counts:**
 
-- A cell is not a new code. Many records are one parent code shortened, punctured or extended, which a table such as `codetables.de` derives by itself. In Tier 2, 322 of 914 records are a parent and 493 are derived from one (see the [Tier 2 README](../submissions/tier2_custom_verified/README.md)).
+- A cell is not a new code. Many records are one parent code shortened, punctured or extended, which a table such as `codetables.de` derives by itself. In Tier 2, 366 of 914 records are a parent (a symmetric code or a Construction X of two) and 548 follow from one (see the [Tier 2 README](../submissions/tier2_custom_verified/README.md)).
 - "Above the table" means above our snapshot of December 2026. The table changes, and a cell page on `codetables.de` may also show an older, higher value from Brouwer's 2007 table. Four Tier-2 records are marked "NOT A FIRST" for that reason. We did not record that comparison for every cell.
 - We compared against the releases listed in Section 4. Other releases may exist that we did not see.
-- For 103 Tier-2 records the stored matrix is not the code the record describes; see [`LABEL_AUDIT.md`](../submissions/tier2_custom_verified/LABEL_AUDIT.md).
 
 ---
 
@@ -39,7 +38,7 @@ Our Tier-2 provers ([`verifiers/skew_provers/`](../verifiers/skew_provers/), [`v
 - S. Duplichan, *cyclicSearch: Theory of Operation*, release 102, November 2026, **Theorem 2.2** ("Staircase over all coordinates"): the bound holds at every coordinate, the last coordinate of the rotated word is nonzero, and any larger weight ceiling may be used. This is the exact form our programs use.
 - Both are in his Zenodo record [10.5281/zenodo.24792742](https://doi.org/10.5281/zenodo.24792742); the program is at `https://notabs.org/cyclicSearch/`. His results paper is [arXiv:2612.07889](https://arxiv.org/abs/2612.07889), *A Database of Binary Cyclic Codes for Constructions, and 666 Improved Binary Linear Codes* (4 December 2026).
 
-Our cyclic and skew-cyclic proofs over `GF(8)` and `GF(9)` were written after his work and because of it. Earlier versions of this page said only that his campaign "inspired" ours, which understated the debt.
+Our cyclic and skew-cyclic proofs over `GF(8)` and `GF(9)` were written after his work and because of it.
 
 **Older results on the same line:**
 
@@ -55,7 +54,7 @@ Our cyclic and skew-cyclic proofs over `GF(8)` and `GF(9)` were written after hi
 
 1. *Use over `GF(8)` and `GF(9)` and for skew-cyclic codes.* The Frobenius map sends only zero to zero, so the twisted rotation still moves the support of a word by one place, and the theorem applies unchanged. This is a remark, not a theorem.
 2. *A different search.* Duplichan enumerates messages on an information set and uses the rest of Theorem 2.2 as a lookup key. Our programs instead decide each coordinate in turn, zero or nonzero, shorten the code on each zero, and list the remaining subcode once its dimension is small. On our `GF(8)` codes this visits fewer words than a direct carry-over of his enumeration to `GF(8)` would by our estimate; on the binary codes of his paper his method is far better.
-3. *A version for index `l`.* For one-generator quasi-cyclic and skew quasi-cyclic codes the programs apply the cycle lemma to groups of `l` coordinates (`stair9q.cpp`).
+3. *A version for index `l`.* For one-generator quasi-cyclic and skew quasi-cyclic codes the programs apply the cycle lemma to groups of `l` coordinates (`stair8q.cpp`, `stair9q.cpp`, `skew_verify2q.rs`, `skew_verify9q.rs`).
 
 None of this has been written up or refereed.
 
@@ -111,12 +110,10 @@ The registry [`data/external_bounds_2026.json`](../data/external_bounds_2026.jso
 
 \* The registry file contains no cells from this release, so `verifiers/verify_submissions.py` does not check against it. For Duplichan the dimension ranges do not meet. For Kumar and Truth Mines the "0" is from a check made during the campaign that the files here do not reproduce.
 
-Earlier versions of this page gave three names wrongly: Sebastian Cochinescu was listed as "Radu", Amal Seddas as "M. Seddas", and Yang Li, Shitao Li and Zhonghua Sun as "C. Li, R. Li & H. Sun".
-
 ---
 
 ## 5. Authorship, hardware and use of AI
 
 - **Author:** Joseph Ryan Crawford, Independent Researcher (`joseph.r.crawford@gmail.com`).
 - **Hardware:** one desktop machine, AMD Ryzen 7 9800X3D (8 cores, AVX-512, 31.6 GB RAM) and NVIDIA GeForce RTX 5070 Ti (16 GB).
-- **Use of AI:** the search programs, the provers and most of the text in this repository were written by AI models (Google Gemini, Anthropic Claude, OpenAI Codex) working under the author's direction, and many record files name the model that produced a result. The audit of 8 December 2026 that led to this page's corrections was also done with an AI model. Tier-1 distances are checked by Magma V2.30-1. Tier-2 distances are checked only by programs written in this project.
+- **Use of AI:** the search programs, the provers and most of the text in this repository were written by AI models (Google Gemini, Anthropic Claude, OpenAI Codex) working under the author's direction, and many record files name the model that produced a result. The record files were audited with an AI model as well. Tier-1 distances are checked by Magma V2.30-1. Tier-2 distances are checked only by programs written in this project.

@@ -15,7 +15,7 @@ The family names below are working names for search programs. None is claimed as
 | **Tier 2B — one of our programs** | **552** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | One GPU program using the same staircase search. Not checked in Magma. |
 | **Total** | **1,252** | All 7 fields | |
 
-For 103 Tier-2 records the stored matrix is not the code the record describes; see [`LABEL_AUDIT.md`](submissions/tier2_custom_verified/LABEL_AUDIT.md).
+Every Tier-2 record states in its `basis` field how its matrix is built, and `verifiers/label_audit/check_basis.py` tests all 914 against that statement.
 
 ---
 
@@ -25,8 +25,8 @@ For 103 Tier-2 records the stored matrix is not the code the record describes; s
 
 | Search family | Fields | Tier 1 (Magma) | Tier 2 (2A / 2B) | Total | Gain `>= +2` | Largest gains |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1a. Skew quasi-cyclic codes (`F_q[x;theta]/(x^m-1)`)** | `GF(8)`, `GF(9)` | **116** | **836** (`292` / `544`) | **952** | 206 | `[126,24,70]_8` (+3), `[126,25,69]_8` (+3), `[106,25,55]_8` (+3), all Tier 2 |
-| **1b. Skew negacyclic codes (`F_q[x;theta]/(x^m+1)`)** | `GF(9)` | **4** | **3** (`1` / `2`) | **7** | 0 | `[112,6,91]_9` (+1), `[48,8,33]_9` (+1), `[47,8,32]_9` (+1) |
+| **1a. Skew quasi-cyclic codes (`F_q[x;theta]/(x^m-1)`)** | `GF(8)`, `GF(9)` | **113** | **828** (`284` / `544`) | **941** | 206 | `[126,24,70]_8` (+3), `[126,25,69]_8` (+3), `[106,25,55]_8` (+3), all Tier 2 |
+| **1b. Skew negacyclic and skew quasi-negacyclic codes (`F_q[x;theta]/(x^m+1)`)** | `GF(9)` | **7** | **11** (`9` / `2`) | **18** | 0 | `[112,6,91]_9` (+1), `[48,8,33]_9` (+1), `[47,8,32]_9` (+1) |
 | **3. Cyclic codes with Construction X/XX** | `GF(5)`, `GF(8)`, `GF(9)` | **1** | **73** (`69` / `4`) | **74** | 14 | `[80,27,36]_8` (+3), `[81,27,36]_8` (+2), `[80,26,36]_8` (+2), all Tier 2 |
 | **4. "Quadratic sections", relative trace, projective geometry** | `GF(2)`, `GF(3)`, `GF(4)`, `GF(5)`, `GF(7)`, `GF(9)` | **88** | 0 | **88** | 9 | `[231,10,144]_3` (+2), `[230,10,143]_3` (+2), `[218,19,90]_2` (+2) |
 | **5. "Pauli–Gabor" (Heisenberg group orbit) codes** | `GF(8)` | **18** | 0 | **18** | 3 | `[112,7,88]_8` (+2), `[111,7,87]_8` (+2), `[110,7,86]_8` (+2) |

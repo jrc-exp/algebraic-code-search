@@ -23,7 +23,7 @@
       "02200210110232112223400014401244440011122012334312000444123241234400112443020",
       "01122230112224000000011111122222223333333444444011233303000112222233344440243"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=1176)"
@@ -54,7 +54,7 @@
       "00000010414330023403213324224130121111130143121012243001212202024321122343140",
       "00000001401303234441201211311330011024244104434233431241024341111302420213102"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=1284)"
@@ -85,7 +85,7 @@
       "000000104143300234032133242241301211111301431210122430012122020243211223041104",
       "000000014013032344412012113113300110242441044342334312410243411113024202231121"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=2688)"
@@ -116,7 +116,7 @@
       "000000104143300234032133242241301211111301431210122430012122020243211223041112002",
       "000000014013032344412012113113300110242441044342334312410243411113024202231104440"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=2212)"
@@ -148,7 +148,7 @@
       "00000003241410210124131022211232404013043241100312",
       "00000000324141021012413132221123240401304324110032"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=880)"
@@ -182,7 +182,7 @@
       "0000000003411044232433101421311020330440201303204",
       "0000000000341104423243310142131102033044020130321"
     ],
-    "tier": "Tier 1 \u2014 Official Magma V2.30-1 PASS",
+    "tier": "Tier 1 \u2014 MinimumWeight and NumberOfWords run in Magma V2.30-1 (online calculator)",
     "magma_version": "V2.30-1",
     "magma_verified": true,
     "cert_label": "Magma V2.30-1 PASS (SHA-256 sidecar, A_d=3072)"

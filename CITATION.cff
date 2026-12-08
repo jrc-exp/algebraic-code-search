@@ -6,10 +6,9 @@ authors:
     given-names: "Joseph Ryan"
     email: "joseph.r.crawford@gmail.com"
 date-released: 2026-12-08
-version: "2.0.2"
+version: "2.1.0"
 license: MIT
 repository-code: "https://github.com/jrc-exp/algebraic-code-search"
-doi: "10.5281/zenodo.24972836"
 keywords:
   - linear codes
   - coding theory
@@ -18,7 +17,7 @@ keywords:
   - Ore polynomial rings
   - quasi-twisted codes
   - quadratic sections
-  - Brouwer-Zimmermann
+  - staircase bound
   - AVX-512
   - CUDA
   - Magma verification

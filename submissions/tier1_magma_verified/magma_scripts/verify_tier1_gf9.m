@@ -1,7 +1,7 @@
-// Official Magma V2.30-1 Verification Script — Tier-1 Linear Code Records over GF(9)
+// Magma script for the Tier-1 records over GF(9). Each record passed on the Sydney online calculator (Magma V2.30-1).
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
 // Generated: 2026-12-08 06:19:09
-// Count: 37 strictly unique records exceeding codetables.de and 2026 arXiv prior art
+// Count: 37 records above the codetables.de lower bound and above the 2026 releases we tracked (docs/PRIOR_ART_AND_CREDITS.md)
 // Field representation: ext<GF(3) | x^2 + 2*x + 2> (digit = c0 + 3*c1 for c0 + c1*t (t^2 = t + 1))
 
 P<x> := PolynomialRing(GF(3));
@@ -318,7 +318,7 @@ assert adm eq 8320;
 printf "PASS #020 [%o,%o,%o]_9 A_d=%o\n", 60, 8, dm, adm;
 passed +:= 1;
 
-// #021 [110, 8, 84]_9 (codetables LB=83, 2026 floor=83, +1) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
+// #021 [110, 8, 84]_9 (codetables LB=83, 2026 floor=83, +1) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
 s := "100000004377475217142210234248471008758841261540456661386233476041047428072352777501025160168250461385102841610100000078" cat
      "136667535107380716110641674640173031054882101228810748224747662661436337533616421663185047006306313600100000852801736018" cat
      "881383481722654203836200104470263758737214376346044802133240441862774265162372687303802846000100008222017071223821464454" cat
@@ -337,7 +337,7 @@ assert adm eq 3392;
 printf "PASS #021 [%o,%o,%o]_9 A_d=%o\n", 110, 8, dm, adm;
 passed +:= 1;
 
-// #022 [111, 8, 85]_9 (codetables LB=84, 2026 floor=84, +1) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
+// #022 [111, 8, 85]_9 (codetables LB=84, 2026 floor=84, +1) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
 s := "100000004377475217142210234248471008758841261540456661386233476041047428072352777501025160168250461385102841616010000007" cat
      "813666753510738071611064167464017303105488210122881074822474766266143633753361642166318504700630631367001000008528017360" cat
      "188813834817226542038362001044702637587372143763460448021332404418627742651623726873038028466000100008222017071223821464" cat
@@ -356,7 +356,7 @@ assert adm eq 4360;
 printf "PASS #022 [%o,%o,%o]_9 A_d=%o\n", 111, 8, dm, adm;
 passed +:= 1;
 
-// #023 [112, 8, 86]_9 (codetables LB=85, 2026 floor=85, +1) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
+// #023 [112, 8, 86]_9 (codetables LB=85, 2026 floor=85, +1) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
 s := "240603060106030486781202218304772572558343318776401761141166212686228286118482554203242725007833655078186047424200210000" cat
      "060300061113701783084665268565743532871855063760503316730701075486205475858686757626611201863175344672770204260406060305" cat
      "762871334023066388083805843350573437424826141446123674773527638780457773683500165121504876061885040601200400070824647835" cat

@@ -1,7 +1,7 @@
-// Official Magma V2.30-1 Verification Script — Tier-1 Linear Code Records over GF(4)
+// Magma script for the Tier-1 records over GF(4). Each record passed on the Sydney online calculator (Magma V2.30-1).
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
 // Generated: 2026-12-08 08:26:00
-// Count: 65 strictly unique records exceeding codetables.de and 2026 arXiv prior art
+// Count: 65 records above the codetables.de lower bound and above the 2026 releases we tracked (docs/PRIOR_ART_AND_CREDITS.md)
 // Field representation: GF(4)<w> (0->0, 1->1, 2->w, 3->w^2)
 
 F<w> := GF(4);

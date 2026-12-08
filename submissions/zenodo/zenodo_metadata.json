@@ -1,9 +1,8 @@
 {
-  "title": "New Best-Known Linear Codes over GF(2)-GF(9): 337 Official Magma V2.30-1 Certified Records and 914 Higher-Dimension Custom-Prover Records",
+  "title": "Linear Code Records over GF(2)-GF(9): 338 Records Checked in Magma V2.30-1 and 914 Records Checked Only With Our Own Programs",
   "upload_type": "dataset",
-  "version": "2.0.0",
-  "doi": "10.5281/zenodo.24972836",
-  "url": "https://zenodo.org/records/24972836",
+  "version": "2.1.0",
+  "status": "draft for a new deposit; replaces 10.5281/zenodo.24972836 (v2.0.0)",
   "repository": "https://github.com/jrc-exp/algebraic-code-search",
   "publication_date": "2026-12-08",
   "creators": [
@@ -19,15 +18,15 @@
     "coding theory",
     "codetables.de",
     "skew cyclic codes",
-    "Ore polynomial rings",
+    "skew polynomial rings",
     "quasi-twisted codes",
-    "quadratic sections",
-    "Brouwer-Zimmermann",
+    "Construction X",
+    "staircase bound",
     "Magma",
     "finite fields"
   ],
-  "description": "A two-tier, fully reproducible archive of 1251 strictly unique linear codes improving the lower bounds on codetables.de across all seven finite fields GF(2), GF(3), GF(4), GF(5), GF(7), GF(8), and GF(9), audited against 2026 arXiv prior art (external_bounds_2026.json). Tier 1 (337 codes across all 7 fields: GF(2)=28, GF(3)=91, GF(4)=64, GF(5)=6, GF(7)=9, GF(8)=102, GF(9)=37) is 100% verified by official Magma V2.30-1 MinimumWeight + NumberOfWords with standalone replay scripts and SHA-256 certificates. Tier 2 (914 codes: GF(8) k=13..59 [777] and GF(9) k=12..32 [137]) lies strictly above the public Sydney Magma V2.30-1 online calculator's 120-second CPU timeout and is separated cleanly with full generator matrices and custom exact-prover metadata (362 dual-program independent exact proofs and 552 single-program GPU/BZ exact proofs).",
-  "tier1_magma_verified_count": 337,
-  "tier2_custom_verified_count": 914,
-  "total_strictly_unique_count": 1251
+  "description": "Generator matrices for 1252 (q, n, k) cells over GF(2), GF(3), GF(4), GF(5), GF(7), GF(8) and GF(9) where the stated minimum distance is above the lower bound in a December 2026 snapshot of codetables.de and above the 2026 releases we tracked. Tier 1 (338 codes: GF(2)=28, GF(3)=91, GF(4)=65, GF(5)=6, GF(7)=9, GF(8)=102, GF(9)=37): MinimumWeight and NumberOfWords were run in Magma V2.30-1 on the public online calculator; standalone scripts are included. Tier 2 (914 codes: 777 over GF(8) with k=13..59, 137 over GF(9) with k=12..32): lower bounds from programs written for this project (362 with two programs, 552 with one), not run in Magma and not reviewed by anyone outside the project. The Tier-2 bounds rest on the staircase theorem of S. Duplichan (2026) for codes with a rotation symmetry. No new theorem or construction is claimed. Six Tier-1 records extend matrices published by others and are credited as such. Search programs, provers and scripts that test every record against its description are included.",
+  "tier1_magma_checked_count": 338,
+  "tier2_own_programs_count": 914,
+  "total_count": 1252
 }

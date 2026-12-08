@@ -1,0 +1,2008 @@
+{
+ "date": "2026-12-08",
+ "threads": 8,
+ "limit_seconds": 60,
+ "second_program_run": true,
+ "parents_in_files": 366,
+ "parents_tried": 46,
+ "note": "A spot check on the stored matrices, not a re-proof of the archive: the parents of smallest dimension, and a few larger ones. Made with verifiers/recheck_parents.py.",
+ "summary": {
+  "bound confirmed again by two programs": 41,
+  "not finished in the time limit": 5
+ },
+ "records": [
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[100,12,68]_9",
+   "matrix_sha256": "6573d4500fabd3ebe641d685efdb3b83912a4db43c9a2cfdaa2d3877ae6524da",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.23,
+     "nodes": 982665,
+     "leaves": 758109,
+     "words_tested": 68987919,
+     "part": "whole code",
+     "F": 67,
+     "length": 100,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.54,
+     "nodes": 982973,
+     "leaves": 758549,
+     "words_tested": 69027959,
+     "part": "whole code",
+     "F": 67,
+     "length": 100,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[104,12,72]_9",
+   "matrix_sha256": "67ec684e78a4e69f4d51b9e29368d20d4e12cc08a28cee9464390fd2adb26fc7",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.19,
+     "nodes": 696908,
+     "leaves": 571096,
+     "words_tested": 51969736,
+     "part": "whole code",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.41,
+     "nodes": 696848,
+     "leaves": 571103,
+     "words_tested": 51970373,
+     "part": "whole code",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[107,12,73]_9",
+   "matrix_sha256": "7db113152278f3f570589b2389afa30d67263aeec73c699741f45d4420b990de",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.13,
+     "nodes": 4262,
+     "leaves": 3589,
+     "words_tested": 326599,
+     "part": "inner code",
+     "F": 72,
+     "length": 104,
+     "dimension": 9
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.22,
+     "nodes": 4260,
+     "leaves": 3588,
+     "words_tested": 326508,
+     "part": "inner code",
+     "F": 72,
+     "length": 104,
+     "dimension": 9
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.19,
+     "nodes": 696908,
+     "leaves": 571096,
+     "words_tested": 51969736,
+     "part": "outer code (tail distance 1)",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.44,
+     "nodes": 696848,
+     "leaves": 571103,
+     "words_tested": 51970373,
+     "part": "outer code (tail distance 1)",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[108,12,74]_9",
+   "matrix_sha256": "9f95196b360ff695f5623c9a7c9378246871de14d36b934599d5e313a96d894b",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.24,
+     "nodes": 1730875,
+     "leaves": 1431196,
+     "words_tested": 130238836,
+     "part": "whole code",
+     "F": 73,
+     "length": 108,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.79,
+     "nodes": 1730533,
+     "leaves": 1431066,
+     "words_tested": 130227006,
+     "part": "whole code",
+     "F": 73,
+     "length": 108,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[110,12,76]_9",
+   "matrix_sha256": "7c1c34c58137b663b85401dffa025f664a6cb3b92b34b4cbd7a22d15c01be4f0",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.33,
+     "nodes": 1876832,
+     "leaves": 1622822,
+     "words_tested": 147676802,
+     "part": "whole code",
+     "F": 75,
+     "length": 110,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.78,
+     "nodes": 1876624,
+     "leaves": 1622810,
+     "words_tested": 147675710,
+     "part": "whole code",
+     "F": 75,
+     "length": 110,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[112,12,78]_9",
+   "matrix_sha256": "a9f0e7a7db87f4cbb021a61c2dfa5ad18b2976a1fd5944a020c4ef2368501e32",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.21,
+     "nodes": 1369154,
+     "leaves": 1167546,
+     "words_tested": 106246686,
+     "part": "whole code",
+     "F": 77,
+     "length": 112,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.68,
+     "nodes": 1368799,
+     "leaves": 1167399,
+     "words_tested": 106233309,
+     "part": "whole code",
+     "F": 77,
+     "length": 112,
+     "dimension": 12
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[99,13,65]_8",
+   "matrix_sha256": "701cb962795aae1314485bdbfa26f04ada4cfbf2bb780ba686f66019b24e4c34",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.14,
+     "nodes": 585201,
+     "leaves": 479070,
+     "words_tested": 34972110,
+     "part": "whole code",
+     "F": 64,
+     "length": 99,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.28,
+     "nodes": 585120,
+     "leaves": 479064,
+     "words_tested": 34971672,
+     "part": "whole code",
+     "F": 64,
+     "length": 99,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[101,13,66]_8",
+   "matrix_sha256": "38bc1f41b61b8061be9e3f70628b03ed66ad82f93147dd890aba26010fc98620",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.12,
+     "nodes": 26108,
+     "leaves": 21320,
+     "words_tested": 1556360,
+     "part": "inner code",
+     "F": 65,
+     "length": 99,
+     "dimension": 11
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.22,
+     "nodes": 26111,
+     "leaves": 21324,
+     "words_tested": 1556652,
+     "part": "inner code",
+     "F": 65,
+     "length": 99,
+     "dimension": 11
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.15,
+     "nodes": 585201,
+     "leaves": 479070,
+     "words_tested": 34972110,
+     "part": "outer code (tail distance 1)",
+     "F": 64,
+     "length": 99,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.3,
+     "nodes": 585120,
+     "leaves": 479064,
+     "words_tested": 34971672,
+     "part": "outer code (tail distance 1)",
+     "F": 64,
+     "length": 99,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[108,13,72]_8",
+   "matrix_sha256": "52bf64c62c5053c15a1e26e9aa5dd30c79d32ea3192317bfa287ffb1e69f08dc",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.19,
+     "nodes": 1139251,
+     "leaves": 939449,
+     "words_tested": 68579777,
+     "part": "whole code",
+     "F": 71,
+     "length": 108,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.31,
+     "nodes": 1137065,
+     "leaves": 937985,
+     "words_tested": 68472905,
+     "part": "whole code",
+     "F": 71,
+     "length": 108,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[104,13,70]_9",
+   "matrix_sha256": "3e8fb202d59ed346049a7246eeaaf5ddc4f5434bdf2a9eb2369d9416eb32e17c",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.33,
+     "nodes": 1866741,
+     "leaves": 1567757,
+     "words_tested": 142665887,
+     "part": "whole code",
+     "F": 69,
+     "length": 104,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.72,
+     "nodes": 1866452,
+     "leaves": 1567718,
+     "words_tested": 142662338,
+     "part": "whole code",
+     "F": 69,
+     "length": 104,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[106,13,71]_9",
+   "matrix_sha256": "21b5b66ea00496551c282fb7ad185cf9194b51022132255ce2a158330208b4a5",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.18,
+     "nodes": 588209,
+     "leaves": 493417,
+     "words_tested": 44900947,
+     "part": "inner code",
+     "F": 70,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.43,
+     "nodes": 588178,
+     "leaves": 493437,
+     "words_tested": 44902767,
+     "part": "inner code",
+     "F": 70,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.33,
+     "nodes": 1866497,
+     "leaves": 1567637,
+     "words_tested": 142654967,
+     "part": "outer code (tail distance 2)",
+     "F": 68,
+     "length": 104,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.73,
+     "nodes": 1866509,
+     "leaves": 1567775,
+     "words_tested": 142667525,
+     "part": "outer code (tail distance 2)",
+     "F": 68,
+     "length": 104,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[107,13,72]_9",
+   "matrix_sha256": "c2120a9b673c820e13319f33c9ef8b26a72cb0daae0a84d20e8f906702554736",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.18,
+     "nodes": 696908,
+     "leaves": 571096,
+     "words_tested": 51969736,
+     "part": "inner code",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.43,
+     "nodes": 696848,
+     "leaves": 571103,
+     "words_tested": 51970373,
+     "part": "inner code",
+     "F": 71,
+     "length": 104,
+     "dimension": 12
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.34,
+     "nodes": 1866497,
+     "leaves": 1567637,
+     "words_tested": 142654967,
+     "part": "outer code (tail distance 3)",
+     "F": 68,
+     "length": 104,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.74,
+     "nodes": 1866509,
+     "leaves": 1567775,
+     "words_tested": 142667525,
+     "part": "outer code (tail distance 3)",
+     "F": 68,
+     "length": 104,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[112,13,76]_9",
+   "matrix_sha256": "f93c290edfb8c7610470030a8f21a1fe3018f92783eb52a39f57db28f77123da",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.35,
+     "nodes": 3113494,
+     "leaves": 2525100,
+     "words_tested": 229784100,
+     "part": "whole code",
+     "F": 75,
+     "length": 112,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.97,
+     "nodes": 3113573,
+     "leaves": 2525480,
+     "words_tested": 229818680,
+     "part": "whole code",
+     "F": 75,
+     "length": 112,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[126,13,87]_9",
+   "matrix_sha256": "747d37b60db7b4e8257289a3c27faf07ab5eb6ded1fd5d7db6c5af524d2646f9",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.3,
+     "nodes": 15886526,
+     "leaves": 13773213,
+     "words_tested": 1253362383,
+     "part": "whole code",
+     "F": 86,
+     "length": 126,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 3.59,
+     "nodes": 15882642,
+     "leaves": 13772223,
+     "words_tested": 1253272293,
+     "part": "whole code",
+     "F": 86,
+     "length": 126,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[128,13,89]_9",
+   "matrix_sha256": "172747b1506394379605390ef690b434572a42592187e1e2e95a8ea7154bee2f",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.92,
+     "nodes": 10033578,
+     "leaves": 8663654,
+     "words_tested": 788392514,
+     "part": "whole code",
+     "F": 88,
+     "length": 128,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.27,
+     "nodes": 10031306,
+     "leaves": 8663008,
+     "words_tested": 788333728,
+     "part": "whole code",
+     "F": 88,
+     "length": 128,
+     "dimension": 13
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[84,14,52]_8",
+   "matrix_sha256": "72ebce324cfba2d361002ec9f343c15f7728e737fa041a33d92a4f57f4c876b9",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.29,
+     "nodes": 1998468,
+     "leaves": 1541117,
+     "words_tested": 112501541,
+     "part": "whole code",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.39,
+     "nodes": 1996357,
+     "leaves": 1541166,
+     "words_tested": 112505118,
+     "part": "whole code",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[86,14,53]_8",
+   "matrix_sha256": "897b698c83738ac25b8b73e08889c4ca5cef83405cd11597ea7dc25f0b59e9d9",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.13,
+     "nodes": 120864,
+     "leaves": 95507,
+     "words_tested": 6972011,
+     "part": "inner code",
+     "F": 52,
+     "length": 84,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.25,
+     "nodes": 120731,
+     "leaves": 95459,
+     "words_tested": 6968507,
+     "part": "inner code",
+     "F": 52,
+     "length": 84,
+     "dimension": 12
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.3,
+     "nodes": 1998468,
+     "leaves": 1541117,
+     "words_tested": 112501541,
+     "part": "outer code (tail distance 1)",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.38,
+     "nodes": 1996357,
+     "leaves": 1541166,
+     "words_tested": 112505118,
+     "part": "outer code (tail distance 1)",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[87,14,54]_8",
+   "matrix_sha256": "733989d088319ed0b1bbf7001e77ab6f27ffda736430d05b7e77df3b46d9068b",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.13,
+     "nodes": 160865,
+     "leaves": 123876,
+     "words_tested": 9042948,
+     "part": "inner code",
+     "F": 53,
+     "length": 84,
+     "dimension": 12
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.26,
+     "nodes": 160484,
+     "leaves": 123613,
+     "words_tested": 9023749,
+     "part": "inner code",
+     "F": 53,
+     "length": 84,
+     "dimension": 12
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.29,
+     "nodes": 1998468,
+     "leaves": 1541117,
+     "words_tested": 112501541,
+     "part": "outer code (tail distance 2)",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.36,
+     "nodes": 1996357,
+     "leaves": 1541166,
+     "words_tested": 112505118,
+     "part": "outer code (tail distance 2)",
+     "F": 51,
+     "length": 84,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[96,14,62]_9",
+   "matrix_sha256": "e6bc44972af489016371466317c7d822c43e8376fba953c119e5554db225045c",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.5,
+     "nodes": 4556357,
+     "leaves": 3644204,
+     "words_tested": 331622564,
+     "part": "whole code",
+     "F": 61,
+     "length": 96,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.2,
+     "nodes": 4555066,
+     "leaves": 3643646,
+     "words_tested": 331571786,
+     "part": "whole code",
+     "F": 61,
+     "length": 96,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[98,14,63]_9",
+   "matrix_sha256": "2566e0ed35a9fb5062b92116b911391156458551397efe71992afe496f79d859",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.91,
+     "nodes": 10552337,
+     "leaves": 7752020,
+     "words_tested": 705433820,
+     "part": "whole code",
+     "F": 62,
+     "length": 98,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.45,
+     "nodes": 10547442,
+     "leaves": 7748905,
+     "words_tested": 705150355,
+     "part": "whole code",
+     "F": 62,
+     "length": 98,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[100,14,65]_9",
+   "matrix_sha256": "5e788ff1f8760bd72700218fa1e27806f8fb90327132169f456db0c3f2786d14",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.36,
+     "nodes": 16624212,
+     "leaves": 13198409,
+     "words_tested": 1201055219,
+     "part": "whole code",
+     "F": 64,
+     "length": 100,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 3.6,
+     "nodes": 16619840,
+     "leaves": 13196338,
+     "words_tested": 1200866758,
+     "part": "whole code",
+     "F": 64,
+     "length": 100,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[105,14,69]_9",
+   "matrix_sha256": "def7ec8adafd343d184bad661bf9657f3a410e7129117e7b46b3d8f9c7fb47a1",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.58,
+     "nodes": 6601365,
+     "leaves": 5464221,
+     "words_tested": 497244111,
+     "part": "whole code",
+     "F": 68,
+     "length": 105,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.59,
+     "nodes": 6601217,
+     "leaves": 5464764,
+     "words_tested": 497293524,
+     "part": "whole code",
+     "F": 68,
+     "length": 105,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[106,14,70]_9",
+   "matrix_sha256": "e813f4a12d7c0ba28805a38bc692dcff26011523d9c635ef92580e57fb9e56e1",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.33,
+     "nodes": 1866741,
+     "leaves": 1567757,
+     "words_tested": 142665887,
+     "part": "inner code",
+     "F": 69,
+     "length": 104,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.73,
+     "nodes": 1866452,
+     "leaves": 1567718,
+     "words_tested": 142662338,
+     "part": "inner code",
+     "F": 69,
+     "length": 104,
+     "dimension": 13
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.72,
+     "nodes": 7543913,
+     "leaves": 6320447,
+     "words_tested": 575160677,
+     "part": "outer code (tail distance 2)",
+     "F": 67,
+     "length": 104,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.87,
+     "nodes": 7543275,
+     "leaves": 6320536,
+     "words_tested": 575168776,
+     "part": "outer code (tail distance 2)",
+     "F": 67,
+     "length": 104,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[112,14,75]_9",
+   "matrix_sha256": "c7728f0d5dbe99aebe40603654e4104efc44ba8df186da71703635c2a3aff149",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.83,
+     "nodes": 9934024,
+     "leaves": 8066900,
+     "words_tested": 734087900,
+     "part": "whole code",
+     "F": 74,
+     "length": 112,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.31,
+     "nodes": 9933149,
+     "leaves": 8066925,
+     "words_tested": 734090175,
+     "part": "whole code",
+     "F": 74,
+     "length": 112,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[128,14,87]_9",
+   "matrix_sha256": "bb09c43455a15b80886751b6e5116edbc366dc3aa4cb082bc6689faeae849edf",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.08,
+     "nodes": 27048146,
+     "leaves": 22511907,
+     "words_tested": 2048583537,
+     "part": "whole code",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.38,
+     "nodes": 27042933,
+     "leaves": 22510433,
+     "words_tested": 2048449403,
+     "part": "whole code",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[129,14,88]_9",
+   "matrix_sha256": "5436b2c6a50ea3e327ec13a309d2023179118fd4d38c15bf1e622db9973a4a11",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.71,
+     "nodes": 7629700,
+     "leaves": 6481122,
+     "words_tested": 589782102,
+     "part": "inner code",
+     "F": 87,
+     "length": 128,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.83,
+     "nodes": 7628651,
+     "leaves": 6481113,
+     "words_tested": 589781283,
+     "part": "inner code",
+     "F": 87,
+     "length": 128,
+     "dimension": 13
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.09,
+     "nodes": 27050251,
+     "leaves": 22513609,
+     "words_tested": 2048738419,
+     "part": "outer code (tail distance 1)",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.59,
+     "nodes": 27042464,
+     "leaves": 22509961,
+     "words_tested": 2048406451,
+     "part": "outer code (tail distance 1)",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[130,14,89]_9",
+   "matrix_sha256": "a911defb7b7f3dbf040e3ac8053fdfc719708e96fbb64d6b5fa148d2f243f59e",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.95,
+     "nodes": 10033578,
+     "leaves": 8663654,
+     "words_tested": 788392514,
+     "part": "inner code",
+     "F": 88,
+     "length": 128,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.35,
+     "nodes": 10031306,
+     "leaves": 8663008,
+     "words_tested": 788333728,
+     "part": "inner code",
+     "F": 88,
+     "length": 128,
+     "dimension": 13
+    },
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.09,
+     "nodes": 27050251,
+     "leaves": 22513609,
+     "words_tested": 2048738419,
+     "part": "outer code (tail distance 2)",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.59,
+     "nodes": 27042464,
+     "leaves": 22509961,
+     "words_tested": 2048406451,
+     "part": "outer code (tail distance 2)",
+     "F": 86,
+     "length": 128,
+     "dimension": 14
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[93,15,58]_8",
+   "matrix_sha256": "271830a9a70c35ed85b2edb69bbdbf4cba8295362cd4e80f51afbce6337b4d72",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.61,
+     "nodes": 5683756,
+     "leaves": 4554337,
+     "words_tested": 332466601,
+     "part": "whole code",
+     "F": 57,
+     "length": 93,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.54,
+     "nodes": 5682077,
+     "leaves": 4553669,
+     "words_tested": 332417837,
+     "part": "whole code",
+     "F": 57,
+     "length": 93,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[96,15,60]_8",
+   "matrix_sha256": "a671960208d5bb90e7290f0971a7bdc40c09e72c127844d03e20c7ecd773b96d",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.35,
+     "nodes": 12354659,
+     "leaves": 10141118,
+     "words_tested": 740301614,
+     "part": "whole code",
+     "F": 59,
+     "length": 96,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.22,
+     "nodes": 12352790,
+     "leaves": 10141088,
+     "words_tested": 740299424,
+     "part": "whole code",
+     "F": 59,
+     "length": 96,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[105,15,66]_8",
+   "matrix_sha256": "1294c1b6dfa09ab61f182495c9a22ce9a0e9c5af525d10caa3644d8a74591bd6",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.72,
+     "nodes": 6858141,
+     "leaves": 5371718,
+     "words_tested": 392135414,
+     "part": "whole code",
+     "F": 65,
+     "length": 105,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.77,
+     "nodes": 6856368,
+     "leaves": 5371462,
+     "words_tested": 392116726,
+     "part": "whole code",
+     "F": 65,
+     "length": 105,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[108,15,69]_8",
+   "matrix_sha256": "6d37a8c1e9e7772449f81731276bc58cb8171ac22416461b7c002426cda8ac05",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.15,
+     "nodes": 20805175,
+     "leaves": 16248577,
+     "words_tested": 1186146121,
+     "part": "whole code",
+     "F": 68,
+     "length": 108,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.09,
+     "nodes": 20807690,
+     "leaves": 16254263,
+     "words_tested": 1186561199,
+     "part": "whole code",
+     "F": 68,
+     "length": 108,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[124,15,81]_8",
+   "matrix_sha256": "360714ffcbf1274deb0d857f64362702b9e794992d4b2598d8be225dedc8ce20",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.85,
+     "nodes": 62348194,
+     "leaves": 48426049,
+     "words_tested": 3535101577,
+     "part": "whole code",
+     "F": 80,
+     "length": 124,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.1,
+     "nodes": 62331756,
+     "leaves": 48421159,
+     "words_tested": 3534744607,
+     "part": "whole code",
+     "F": 80,
+     "length": 124,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[126,15,83]_8",
+   "matrix_sha256": "891edc604d2f70890380a30df018e1e7f84e9a08325f6685aa8344d08c382f0b",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 4.03,
+     "nodes": 42753439,
+     "leaves": 34497859,
+     "words_tested": 2518343707,
+     "part": "whole code",
+     "F": 82,
+     "length": 126,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 3.68,
+     "nodes": 42749077,
+     "leaves": 34501061,
+     "words_tested": 2518577453,
+     "part": "whole code",
+     "F": 82,
+     "length": 126,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[104,15,67]_9",
+   "matrix_sha256": "9da0402a533026125a1a7c604b1c5ffb334ffb5f3b3531045fb8c98911db6d21",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.34,
+     "nodes": 28081440,
+     "leaves": 23525156,
+     "words_tested": 2140789196,
+     "part": "whole code",
+     "F": 66,
+     "length": 104,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.65,
+     "nodes": 28079815,
+     "leaves": 23526418,
+     "words_tested": 2140904038,
+     "part": "whole code",
+     "F": 66,
+     "length": 104,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf9_137.json",
+   "cell": "[108,15,70]_9",
+   "matrix_sha256": "459801e0365a5142ed5c9dedb8b5d206d03028adf50ad0e09cabea17af554fec",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.84,
+     "nodes": 38870610,
+     "leaves": 32266555,
+     "words_tested": 2936256505,
+     "part": "whole code",
+     "F": 69,
+     "length": 108,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify9q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 8.08,
+     "nodes": 38865184,
+     "leaves": 32265929,
+     "words_tested": 2936199539,
+     "part": "whole code",
+     "F": 69,
+     "length": 108,
+     "dimension": 15
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[106,16,65]_8",
+   "matrix_sha256": "842e98375f1b80fd14dd26f7d8642ec5abef7b0754b9070817e855a28aa99c65",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.61,
+     "nodes": 5449734,
+     "leaves": 4378489,
+     "words_tested": 319629697,
+     "part": "inner code",
+     "F": 64,
+     "length": 105,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.78,
+     "nodes": 5448432,
+     "leaves": 4378344,
+     "words_tested": 319619112,
+     "part": "inner code",
+     "F": 64,
+     "length": 105,
+     "dimension": 15
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.05,
+     "nodes": 21712075,
+     "leaves": 17378476,
+     "words_tested": 1268628748,
+     "part": "outer code (tail distance 1)",
+     "F": 63,
+     "length": 105,
+     "dimension": 16
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.96,
+     "nodes": 21703425,
+     "leaves": 17377878,
+     "words_tested": 1268585094,
+     "part": "outer code (tail distance 1)",
+     "F": 63,
+     "length": 105,
+     "dimension": 16
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[80,22,39]_8",
+   "matrix_sha256": "659d0414d6b0baa0a82d638c844491d0599e7622307f959287a5a630cbcdfce7",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 6.64,
+     "nodes": 77029887,
+     "leaves": 57044432,
+     "words_tested": 4164243536,
+     "part": "inner code",
+     "F": 38,
+     "length": 73,
+     "dimension": 19
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 4.87,
+     "nodes": 77011061,
+     "leaves": 57040916,
+     "words_tested": 4163986868,
+     "part": "inner code",
+     "F": 38,
+     "length": 73,
+     "dimension": 19
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 9.02,
+     "nodes": 119959889,
+     "leaves": 77676486,
+     "words_tested": 5670383478,
+     "part": "outer code (tail distance 5)",
+     "F": 33,
+     "length": 73,
+     "dimension": 22
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.84,
+     "nodes": 119943420,
+     "leaves": 77675851,
+     "words_tested": 5670337123,
+     "part": "outer code (tail distance 5)",
+     "F": 33,
+     "length": 73,
+     "dimension": 22
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[84,22,42]_8",
+   "matrix_sha256": "61b3a67eeb10a136a11eadb1fb95b01009ba8811b3c7a093bb30dffed3a0326c",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 42.29,
+     "nodes": 656323957,
+     "leaves": 477786715,
+     "words_tested": 34878430195,
+     "part": "whole code",
+     "F": 41,
+     "length": 84,
+     "dimension": 22
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 35.47,
+     "nodes": 656193417,
+     "leaves": 477783755,
+     "words_tested": 34878214115,
+     "part": "whole code",
+     "F": 41,
+     "length": 84,
+     "dimension": 22
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[86,23,42]_8",
+   "matrix_sha256": "dc97c0f889006d50f555c780b84db93f6bfbd05bd3a1bf0f6772cd5ce5095302",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "not finished",
+     "limit_seconds": 45.0,
+     "part": "inner code",
+     "F": 41,
+     "length": 84,
+     "dimension": 22
+    }
+   ],
+   "status": "not finished in the time limit"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[78,24,36]_8",
+   "matrix_sha256": "bced5be9950e9f22150b842b7bd59acce2569e2dfe8b727a197e520113726bbe",
+   "basis": "symmetric",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "not finished",
+     "limit_seconds": 45.0,
+     "part": "whole code",
+     "F": 35,
+     "length": 78,
+     "dimension": 24
+    }
+   ],
+   "status": "not finished in the time limit"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[85,24,40]_8",
+   "matrix_sha256": "45b2559b8394ab47806ce4c913e126921e451b9ed8c71ebb79175b2ea511028c",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "not finished",
+     "limit_seconds": 45.0,
+     "part": "inner code",
+     "F": 39,
+     "length": 84,
+     "dimension": 23
+    }
+   ],
+   "status": "not finished in the time limit"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[86,24,41]_8",
+   "matrix_sha256": "5e7cd3d5ea74546704280f6f1f5e16d5994f8ffdd80fc2503df8659ec8c9b1bf",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 27.27,
+     "nodes": 350796122,
+     "leaves": 253057058,
+     "words_tested": 18473165234,
+     "part": "inner code",
+     "F": 40,
+     "length": 84,
+     "dimension": 22
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 19.29,
+     "nodes": 350728655,
+     "leaves": 253057221,
+     "words_tested": 18473177133,
+     "part": "inner code",
+     "F": 40,
+     "length": 84,
+     "dimension": 22
+    },
+    {
+     "program": "stair8q",
+     "result": "not finished",
+     "limit_seconds": 45.0,
+     "part": "outer code (tail distance 1)",
+     "F": 39,
+     "length": 84,
+     "dimension": 24
+    }
+   ],
+   "status": "not finished in the time limit"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[87,24,42]_8",
+   "matrix_sha256": "82f54da3f4edbf130dc6226882343c788dcd77d58e99ca59175f7562be1fe91e",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "not finished",
+     "limit_seconds": 45.0,
+     "part": "inner code",
+     "F": 41,
+     "length": 84,
+     "dimension": 22
+    }
+   ],
+   "status": "not finished in the time limit"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[82,19,44]_8",
+   "matrix_sha256": "815e7bd989311ea0a36a97b49a47fd430f8d39e00181ca0a2e4dc18162874f82",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.13,
+     "nodes": 119304,
+     "leaves": 89682,
+     "words_tested": 6546786,
+     "part": "inner code",
+     "F": 43,
+     "length": 73,
+     "dimension": 13
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.26,
+     "nodes": 119223,
+     "leaves": 89631,
+     "words_tested": 6543063,
+     "part": "inner code",
+     "F": 43,
+     "length": 73,
+     "dimension": 13
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.63,
+     "nodes": 4696284,
+     "leaves": 3599514,
+     "words_tested": 262764522,
+     "part": "words vanishing on the second tail (tail distance 2)",
+     "F": 41,
+     "length": 73,
+     "dimension": 16
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.55,
+     "nodes": 4696524,
+     "leaves": 3600360,
+     "words_tested": 262826280,
+     "part": "words vanishing on the second tail (tail distance 2)",
+     "F": 41,
+     "length": 73,
+     "dimension": 16
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.37,
+     "nodes": 2973857,
+     "leaves": 2223223,
+     "words_tested": 162295279,
+     "part": "words vanishing on the first tail (tail distance 3)",
+     "F": 40,
+     "length": 73,
+     "dimension": 16
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.5,
+     "nodes": 2973280,
+     "leaves": 2223262,
+     "words_tested": 162298126,
+     "part": "words vanishing on the first tail (tail distance 3)",
+     "F": 40,
+     "length": 73,
+     "dimension": 16
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 7.64,
+     "nodes": 77029887,
+     "leaves": 57044432,
+     "words_tested": 4164243536,
+     "part": "outer code (tail distances 2 + 3)",
+     "F": 38,
+     "length": 73,
+     "dimension": 19
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 5.42,
+     "nodes": 77011061,
+     "leaves": 57040916,
+     "words_tested": 4163986868,
+     "part": "outer code (tail distances 2 + 3)",
+     "F": 38,
+     "length": 73,
+     "dimension": 19
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[81,21,41]_8",
+   "matrix_sha256": "7e6b15f0ed8fcf98409cfe22d36d96e509b2388975e15ef783f1547e07c59306",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.15,
+     "nodes": 750194,
+     "leaves": 568380,
+     "words_tested": 41491740,
+     "part": "inner code",
+     "F": 40,
+     "length": 73,
+     "dimension": 15
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 0.29,
+     "nodes": 750179,
+     "leaves": 568459,
+     "words_tested": 41497507,
+     "part": "inner code",
+     "F": 40,
+     "length": 73,
+     "dimension": 15
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.07,
+     "nodes": 19976187,
+     "leaves": 14898317,
+     "words_tested": 1087577141,
+     "part": "words vanishing on the second tail (tail distance 2)",
+     "F": 38,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.49,
+     "nodes": 19972780,
+     "leaves": 14897939,
+     "words_tested": 1087549547,
+     "part": "words vanishing on the second tail (tail distance 2)",
+     "F": 38,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 2.0,
+     "nodes": 19983247,
+     "leaves": 14902976,
+     "words_tested": 1087917248,
+     "part": "words vanishing on the first tail (tail distance 2)",
+     "F": 38,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.5,
+     "nodes": 19976525,
+     "leaves": 14901354,
+     "words_tested": 1087798842,
+     "part": "words vanishing on the first tail (tail distance 2)",
+     "F": 38,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 17.0,
+     "nodes": 178472593,
+     "leaves": 129679670,
+     "words_tested": 9466615910,
+     "part": "outer code (tail distances 2 + 2)",
+     "F": 36,
+     "length": 73,
+     "dimension": 21
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 11.92,
+     "nodes": 178440468,
+     "leaves": 129679163,
+     "words_tested": 9466578899,
+     "part": "outer code (tail distances 2 + 2)",
+     "F": 36,
+     "length": 73,
+     "dimension": 21
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  },
+  {
+   "file": "tier2_gf8_777.json",
+   "cell": "[78,22,38]_8",
+   "matrix_sha256": "d223cad39f19d532b67546fdbdff629cd30d151770721b137a46f015e676d1a5",
+   "basis": "construction_x",
+   "subtier": "Tier 2A",
+   "runs": [
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.41,
+     "nodes": 13407476,
+     "leaves": 9697268,
+     "words_tested": 707900564,
+     "part": "inner code",
+     "F": 37,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.1,
+     "nodes": 13404898,
+     "leaves": 9697000,
+     "words_tested": 707881000,
+     "part": "inner code",
+     "F": 37,
+     "length": 73,
+     "dimension": 18
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.38,
+     "nodes": 13407671,
+     "leaves": 9697412,
+     "words_tested": 707911076,
+     "part": "words vanishing on the second tail (tail distance 1)",
+     "F": 36,
+     "length": 73,
+     "dimension": 19
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 1.06,
+     "nodes": 13404663,
+     "leaves": 9696757,
+     "words_tested": 707863261,
+     "part": "words vanishing on the second tail (tail distance 1)",
+     "F": 36,
+     "length": 73,
+     "dimension": 19
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 9.57,
+     "nodes": 101526876,
+     "leaves": 72636062,
+     "words_tested": 5302432526,
+     "part": "words vanishing on the first tail (tail distance 2)",
+     "F": 35,
+     "length": 73,
+     "dimension": 21
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 6.79,
+     "nodes": 101512981,
+     "leaves": 72639433,
+     "words_tested": 5302678609,
+     "part": "words vanishing on the first tail (tail distance 2)",
+     "F": 35,
+     "length": 73,
+     "dimension": 21
+    },
+    {
+     "program": "stair8q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 17.97,
+     "nodes": 195265212,
+     "leaves": 136403172,
+     "words_tested": 9957431556,
+     "part": "outer code (tail distances 1 + 2)",
+     "F": 34,
+     "length": 73,
+     "dimension": 22
+    },
+    {
+     "program": "skew_verify2q",
+     "result": "no word of weight <= F",
+     "wall_seconds": 13.31,
+     "nodes": 195250085,
+     "leaves": 136416983,
+     "words_tested": 9958439759,
+     "part": "outer code (tail distances 1 + 2)",
+     "F": 34,
+     "length": 73,
+     "dimension": 22
+    }
+   ],
+   "status": "bound confirmed again by two programs"
+  }
+ ]
+}
