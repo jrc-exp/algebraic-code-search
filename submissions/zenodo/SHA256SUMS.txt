@@ -1,0 +1,2 @@
+8b3796a41ebcc9648af0716ab5bf122f0fcc55e8538f8c889a62d336e6f8a54d  crawford_2026_linear_code_records_v2.1.0.zip
+88d0062338b08f4f463064b293ffe83cad240a159a21b6b84ed1da64218f627a  zenodo_metadata.json

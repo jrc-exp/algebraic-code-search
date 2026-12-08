@@ -96,7 +96,7 @@ python verifiers/recheck_parents.py . <folder_with_built_programs> out.json
 | :--- | :--- |
 | [`submissions/tier1_magma_verified/`](submissions/tier1_magma_verified/README.md) | The `338` Magma-checked records, standalone `.m` scripts, and the record of the Magma results |
 | [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) | The `914` records checked only with our programs (`777` over `GF(8)`, `137` over `GF(9)`), a spot check of the provers on the stored matrices, and `.m` scripts for anyone with a Magma licence |
-| [`submissions/zenodo/`](submissions/zenodo/) | Draft metadata for the Zenodo deposit of this release |
+| [`submissions/zenodo/`](submissions/zenodo/) | Metadata and SHA-256 checksums for the Zenodo `v2.1.0` deposit ([10.5281/zenodo.24979638](https://doi.org/10.5281/zenodo.24979638)) |
 | [`data/`](data/) | `codetables.de` snapshots, the registry of 2026 releases we compared against, and our record of Magma results |
 | [`engines/`](engines/) | Search programs, by family |
 | [`verifiers/`](verifiers/) | The integrity script, the Tier-2 distance provers (`skew_provers/`, `cyclic_bz/`, `parity_check_gpu/`), a script that re-runs them on the stored parents (`recheck_parents.py`), independent C checkers (`ansi_c/`), and the scripts that test records against their descriptions (`label_audit/`) |
@@ -107,11 +107,11 @@ python verifiers/recheck_parents.py . <folder_with_built_programs> out.json
 
 ## Releases
 
-`v2.1.0` is the release to use. The Zenodo deposit `v2.0.0` ([10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836)) was made earlier the same day from an earlier state of the record files and descriptions and is superseded; a new deposit will follow.
+`v2.1.0` ([10.5281/zenodo.24979638](https://doi.org/10.5281/zenodo.24979638)) is the release to use. The earlier Zenodo deposit `v2.0.0` ([10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836)) was made earlier the same day from an earlier state of the record files and descriptions and is superseded.
 
 ## Authorship, use of AI, licence
 
 - **Author:** Joseph Ryan Crawford, Independent Researcher (`joseph.r.crawford@gmail.com`).
-- **Zenodo:** earlier deposits are [10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836) (`v2.0.0`) and [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345) (`v1.0.0`).
+- **Zenodo:** [10.5281/zenodo.24979638](https://doi.org/10.5281/zenodo.24979638) (`v2.1.0`, latest; concept DOI [10.5281/zenodo.24865344](https://doi.org/10.5281/zenodo.24865344)), superseding [10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836) (`v2.0.0`) and [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345) (`v1.0.0`).
 - **Use of AI:** the search programs, the provers and most of the text in this repository were written by AI models (Google Gemini, Anthropic Claude, OpenAI Codex) working under the author's direction. The record files were audited with an AI model as well.
 - **Licence:** MIT ([`LICENSE`](LICENSE)).
