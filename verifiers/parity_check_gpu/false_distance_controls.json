@@ -1,0 +1,62 @@
+[
+ {
+  "q": 8,
+  "n": 43,
+  "k": 30,
+  "d": 10,
+  "matrix_sha256": "81a05ebdbc5b35aca5b2098396dbd529dbbc90ecd1289b577dd9c8add11865df",
+  "threshold": 9,
+  "rotation": null,
+  "expected_supports": 563921995,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "621.01",
+  "program_sha256": "4bc6fa54cc05489fc5dbc68db5a9a0c04e615760537a4d8a1e18fa916e75fcad",
+  "kernel_sha256": "db692288b46556e9fe1234ec337766e6699624c6920367747e9c028099699687",
+  "checked_supports": 635567,
+  "gpu_seconds": 0.00013283200000000002,
+  "wall_seconds": 0.023320799926295877,
+  "status": "REFUTED",
+  "counterexample": "5625410000000000000004004000000000000000001"
+ },
+ {
+  "q": 8,
+  "n": 44,
+  "k": 31,
+  "d": 10,
+  "matrix_sha256": "8b674847faeb7677d2030ae1d62008a3eab0865921e582eae533fdeb79c84809",
+  "threshold": 9,
+  "rotation": null,
+  "expected_supports": 708930508,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "621.01",
+  "program_sha256": "4bc6fa54cc05489fc5dbc68db5a9a0c04e615760537a4d8a1e18fa916e75fcad",
+  "kernel_sha256": "db692288b46556e9fe1234ec337766e6699624c6920367747e9c028099699687",
+  "checked_supports": 655098,
+  "gpu_seconds": 0.00013772800000000002,
+  "wall_seconds": 0.030025399988517165,
+  "status": "REFUTED",
+  "counterexample": "56254100000000000000040040000000000000000010"
+ },
+ {
+  "q": 8,
+  "n": 45,
+  "k": 32,
+  "d": 10,
+  "matrix_sha256": "1e9cd077ac7efd609c567796a830efd71328f04e1d74f836b7e97b08735f8310",
+  "threshold": 9,
+  "rotation": {
+   "frobenius_exponent": 1,
+   "wrap": 1
+  },
+  "expected_supports": 76904685,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "621.01",
+  "program_sha256": "4bc6fa54cc05489fc5dbc68db5a9a0c04e615760537a4d8a1e18fa916e75fcad",
+  "kernel_sha256": "db692288b46556e9fe1234ec337766e6699624c6920367747e9c028099699687",
+  "checked_supports": 596336,
+  "gpu_seconds": 0.0001272,
+  "wall_seconds": 0.026684500044211745,
+  "status": "REFUTED",
+  "counterexample": "347030060007000000000000000006010010000000000"
+ }
+]

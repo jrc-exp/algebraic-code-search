@@ -1,4 +1,4 @@
-// Master Official Magma V2.30-1 Verification Script — All 338 Tier-1 Records (GF(2)-GF(9))
+// Runs the seven per-field Tier-1 scripts in turn: all 338 Tier-1 records, GF(2) to GF(9).
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
 // NOTE: For the online Magma calculator (120s limit), run the per-field scripts in magma_scripts/.
 

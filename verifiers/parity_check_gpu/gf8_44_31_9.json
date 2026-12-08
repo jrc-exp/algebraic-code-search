@@ -1,0 +1,20 @@
+{
+ "q": 8,
+ "n": 44,
+ "k": 31,
+ "d": 9,
+ "matrix_sha256": "8b674847faeb7677d2030ae1d62008a3eab0865921e582eae533fdeb79c84809",
+ "threshold": 8,
+ "rotation": null,
+ "expected_supports": 177232627,
+ "device": "NVIDIA GeForce RTX 5070 Ti",
+ "driver": "621.01",
+ "program_sha256": "4bc6fa54cc05489fc5dbc68db5a9a0c04e615760537a4d8a1e18fa916e75fcad",
+ "kernel_sha256": "db692288b46556e9fe1234ec337766e6699624c6920367747e9c028099699687",
+ "attaining_word": "00000400007000000000000003006020401650000000",
+ "checked_supports": 177232627,
+ "gpu_seconds": 0.04618345600000006,
+ "wall_seconds": 4.20276809995994,
+ "status": "PASS",
+ "distance_exact": true
+}

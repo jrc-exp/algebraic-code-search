@@ -24,8 +24,8 @@ Checks:
        matching matrix SHA-256.
      - Zero (q, n, k) overlap with Tier 1.
      - Strict improvement over the codetables.de snapshot and data/external_bounds_2026.json.
-     - label_audit.json (records whose stored matrix is not the code the label names) refers to
-       existing records with matching matrix hashes.
+     - Every record carries a 'basis' entry and, if it has an 'attaining_word', a string of n digits.
+       (verifiers/label_audit/check_basis.py tests each record against its basis; it needs NumPy.)
 
 Usage:
     python verifiers/verify_submissions.py
@@ -209,6 +209,7 @@ def main() -> int:
     t2_cells: set[tuple[int, int, int]] = set()
     t2_counts = {8: 0, 9: 0}
     t2_subtiers = {"2A": 0, "2B": 0}
+    t2_words = 0
 
     for q, fname in [(8, "tier2_gf8_777.json"), (9, "tier2_gf9_137.json")]:
         recs = json.loads((SUB_T2 / fname).read_text(encoding="utf-8"))
@@ -233,20 +234,15 @@ def main() -> int:
                 t2_subtiers["2B"] += 1
             errors.extend(check_matrix_and_bounds(rec, codetables, ext_prop, label))
 
-    audit_path = SUB_T2 / "label_audit.json"
-    audit_counts: dict[str, int] = {}
-    if audit_path.exists():
-        audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        t2_files = {f: json.loads((SUB_T2 / f).read_text(encoding="utf-8"))
-                    for f in ("tier2_gf8_777.json", "tier2_gf9_137.json")}
-        for row in audit.get("records", []):
-            recs = t2_files.get(row.get("file"), [])
-            idx = row.get("index", -1)
-            if not (0 <= idx < len(recs)) or recs[idx].get("matrix_sha256") != row.get("matrix_sha256"):
-                errors.append(f"label_audit.json: entry {row.get('cell')} does not match a stored record")
-            audit_counts[row.get("status", "?")] = audit_counts.get(row.get("status", "?"), 0) + 1
-    else:
-        errors.append("Missing submissions/tier2_custom_verified/label_audit.json")
+            if not isinstance(rec.get("basis"), dict) or rec["basis"].get("type") not in (
+                    "symmetric", "construction_x", "derived", "edge"):
+                errors.append(f"{label}: no valid 'basis' entry")
+            word = rec.get("attaining_word")
+            if word is not None and not (isinstance(word, str) and len(word) == n and word.isdigit()):
+                errors.append(f"{label}: 'attaining_word' is not a string of n digits")
+            if bool(rec.get("distance_exact")) != (word is not None):
+                errors.append(f"{label}: 'distance_exact' must be true exactly when a word of weight d is stored")
+            t2_words += word is not None
 
     print("[4/4] Summary:")
     print(f"  Tier 1 recorded Magma PASS: {t1_magma_pass} / {len(t1_all)} "
@@ -255,9 +251,7 @@ def main() -> int:
           f"(GF(8)={t2_counts[8]}, GF(9)={t2_counts[9]}; "
           f"Tier 2A={t2_subtiers['2A']}, Tier 2B={t2_subtiers['2B']})")
     print(f"  Total records             : {len(t1_all) + sum(t2_counts.values())}")
-    print(f"  Tier 2 label audit        : {sum(audit_counts.values())} stored matrices are not the code "
-          f"their label names ({', '.join(f'{k}={v}' for k, v in sorted(audit_counts.items()))}); "
-          f"see LABEL_AUDIT.md")
+    print(f"  Tier 2 stored words       : {t2_words} records hold a codeword of weight d (not re-tested here)")
     print(f"  External 2026 Floor Cells : {sum(len(v) for v in ext_prop.values())} "
           f"from the tracked 2026 releases (no listed record is at or below them)")
 

@@ -1,7 +1,7 @@
-// Official Magma V2.30-1 Verification Script — Tier-1 Linear Code Records over GF(8)
+// Magma script for the Tier-1 records over GF(8). Each record passed on the Sydney online calculator (Magma V2.30-1).
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
 // Generated: 2026-12-08 06:19:09
-// Count: 102 strictly unique records exceeding codetables.de and 2026 arXiv prior art
+// Count: 102 records above the codetables.de lower bound and above the 2026 releases we tracked (docs/PRIOR_ART_AND_CREDITS.md)
 // Field representation: ext<GF(2) | x^3 + x + 1> (digit = c0 + 2*c1 + 4*c2 for c0 + c1*w + c2*w^2)
 
 P<x> := PolynomialRing(GF(2));

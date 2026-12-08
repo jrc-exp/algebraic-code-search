@@ -168,7 +168,7 @@ def audit(root, fname, q):
             ok += 1
         else:
             fail += 1
-            fails.append((r['n'], r['k'], r['d'], kind, name, r['source_file'], r['subtier'][:7]))
+            fails.append((r['n'], r['k'], r['d'], kind, name, r['source_file'], r.get('subtier', 'Tier 1')[:7]))
     print(f'A. "itself" records with a symmetry named in the label: {ok + fail} checked, {ok} have it, {fail} do not')
     for t in fails:
         print('     MISMATCH', t)
@@ -204,7 +204,7 @@ def audit(root, fname, q):
             ok += 1
         else:
             fail += 1
-            fails.append((r['n'], r['k'], r['d'], name, recipe[:40], r['source_file'], r['subtier'][:7]))
+            fails.append((r['n'], r['k'], r['d'], name, recipe[:40], r['source_file'], r.get('subtier', 'Tier 1')[:7]))
     print(f'B. derived records: {ok + fail} checked against the parent stored in this file, {ok} match, {fail} do not;'
           f' parent not in file: {noparent}; recipe not parsed: {unparsed}')
     print('   by parent kind (match, mismatch):', kinds)
