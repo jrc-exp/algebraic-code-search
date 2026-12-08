@@ -1,0 +1,44 @@
+# Build artifacts & local toolchains
+.venv/
+tools/
+__pycache__/
+*.pyc
+**/target/
+**/target_*/
+*.exe
+*.dll
+*.pdb
+*.o
+*.obj
+*.zip
+*.tar.gz
+*.log
+*.out
+*.err
+*.timeout
+*.jsonl
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Manuscripts, preprints, paper exports, and working drafts (kept local / arXiv / Zenodo)
+paper/
+paper_exports/
+*.tex
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.toc
+
+# Local-only scripts, secrets, agent metadata, and unrelated scratch workspaces
+magma_calc_verify.py
+*_key.txt
+.env
+*.pem
+*.key
+.claude/
+colab_results/
+explainer_video/

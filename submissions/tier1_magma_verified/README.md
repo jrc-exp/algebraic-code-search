@@ -1,0 +1,38 @@
+# Tier 1 Submission Package: 337 Official Magma V2.30-1 `PASS` Linear Codes (`GF(2)`–`GF(9)`)
+
+**Author:** Joseph Ryan Crawford (Independent Researcher, `joseph.r.crawford@gmail.com`)  
+**Date:** 2026-12-08  
+**Verification Standard:** 100% independently verified by **Magma V2.30-1** (`Length(C)`, `Dimension(C)`, `Rank(M)`, `MinimumWeight(C)`, and `NumberOfWords(C, d)`).  
+**Prior-Art Discipline:** Every code strictly exceeds both live `codetables.de` bounds and our tracked 2026 arXiv/GitHub/Zenodo prior-art database (`data/external_bounds_2026.json`, `457` cells across `14` sources including Li–Li–Sun `arXiv:2612.07669`, Duplichan `arXiv:2612.07889`, Seddas et al. `arXiv:2609.37056`, `nondoli11/classical-code-records` `2026-12-08`, Polloli, Bendkule, and Bolívar Centeno).
+
+## Field Breakdown
+
+| Field | Tier-1 Magma `PASS` | Gains `>= +2` | Max Gain | `k` Range | Magma Verification Script | JSON Data |
+| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| **`GF(2)`** | **28** | 4 | +2 | `17..26` | `magma_scripts/verify_tier1_gf2.m` | `tier1_gf2.json` |
+| **`GF(3)`** | **91** | 7 | +2 | `10..17` | `magma_scripts/verify_tier1_gf3.m` | `tier1_gf3.json` |
+| **`GF(4)`** | **64** | 3 | +2 | `9..15` | `magma_scripts/verify_tier1_gf4.m` | `tier1_gf4.json` |
+| **`GF(5)`** | **6** | 0 | +1 | `6..11` | `magma_scripts/verify_tier1_gf5.m` | `tier1_gf5.json` |
+| **`GF(7)`** | **9** | 0 | +1 | `8..15` | `magma_scripts/verify_tier1_gf7.m` | `tier1_gf7.json` |
+| **`GF(8)`** | **102** | 3 | +2 | `7..14` | `magma_scripts/verify_tier1_gf8.m` | `tier1_gf8.json` |
+| **`GF(9)`** | **37** | 0 | +1 | `5..18` | `magma_scripts/verify_tier1_gf9.m` | `tier1_gf9.json` |
+| **TOTAL** | **337** *(332 independent + 5 credited external-parent extensions)* | **17** | **+2** | — | `magma_scripts/verify_all_tier1.m` | `tier1_all_337.json` |
+
+## Credits for External-Parent Extensions
+
+Of the 337 Tier-1 Magma `PASS` codes, **332** are fully independent constructions and **5** are explicitly credited extensions of published parent matrices:
+- **4 codes in `GF(4)`** (`[196,13,123]_4` extending `[195,13,122]_4`, and `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4` extending `[191,14,117]_4`): 1–3 column extensions of **Ignacio Bolívar Centeno's** public matrices ([DOI 10.5281/zenodo.23989998](https://doi.org/10.5281/zenodo.23989998), commit `d1983b62`).
+- **1 code in `GF(3)`** (`[190,12,109]_3`): 8-column Fourier extension of a public `codetables.de` construction (`BKLC.php?q=3&n=182&k=12`).
+
+## How to Replay in Magma
+
+```bash
+# Verify one field at a time:
+magma magma_scripts/verify_tier1_gf8.m
+# Or verify all 337 Tier-1 codes in one run (local Magma installation):
+cd magma_scripts && magma verify_all_tier1.m
+```
+
+## Why Higher-Dimension `GF(8)` / `GF(9)` Codes Are Kept Separate
+
+Our additional **914** improvements in `GF(8)` (`k = 13..59`) and `GF(9)` (`k = 12..32`) exceed the public Sydney Magma V2.30-1 online calculator's hard 120-second CPU runtime ceiling and are therefore **excluded from this Tier-1 `codetables.de` submission** and archived separately in [`../tier2_custom_verified/`](../tier2_custom_verified/README.md) with full generator matrices and custom exact-prover documentation.
