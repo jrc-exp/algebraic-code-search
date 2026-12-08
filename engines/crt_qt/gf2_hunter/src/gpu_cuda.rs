@@ -1,6 +1,6 @@
 /// Native Zero-Dependency RTX 5070 Ti (Blackwell CC 12.0) CUDA GPU Search Engine — V3!
 ///
-/// V3 Architectural Breakthroughs:
+/// V3 changes:
 /// 1. DISCRETE-LOG INNER-FACTOR DUPLICATION (`w_log` + `w_zero`):
 ///    Reorders the innermost CRT factor F_Q* by discrete logarithm gamma^e and duplicates
 ///    [0..2*(Q-1)) so multiplication by f_b = gamma^{s_b} becomes a PURE CONTIGUOUS SHIFT

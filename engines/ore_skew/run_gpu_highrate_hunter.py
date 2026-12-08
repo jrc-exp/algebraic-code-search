@@ -5,7 +5,7 @@ Blackwell GPU High-Rate Dual / PG(r-1, q) Cap Hunter (#1) — 100% Tier-1 Magma 
 Drives `wild_experiments/blackwell_cap_hunter.exe` on the RTX 5070 Ti across ALL open
 high-rate Magma-fast cells (r = n - k in 5..10, d in 5..8) over GF(7), GF(8), and GF(9).
 
-Every GPU HIT H (r x n) is sent directly to official Magma V2.30-1:
+Every GPU HIT H (r x n) is sent directly to Magma V2.30-1 (online calculator):
   C := Dual(LinearCode(H)); G := GeneratorMatrix(C); d := MinimumWeight(C); ad := NumberOfWords(C, d);
 Because r <= 10 and d <= 8, Magma certifies both C and its generator matrix G in 0.1 - 2 seconds!
 Every beating code (and every beating shortening obtained by deleting columns of H) is
@@ -104,7 +104,7 @@ def find_n_need(q, r, d_tgt, tables, best):
 
 
 def magma_certify_dual_H(q, h_rows):
-    """Certify C = Dual(LinearCode(H)) in official Magma V2.30-1 and return (ok, n, k, d, ad, G_rows, dt)."""
+    """Certify C = Dual(LinearCode(H)) in Magma V2.30-1 (online calculator) and return (ok, n, k, d, ad, G_rows, dt)."""
     r = len(h_rows)
     n = len(h_rows[0])
     entries = ",".join(f"dec[{int(ch) + 1}]" for row in h_rows for ch in row)

@@ -10,7 +10,7 @@ exact-certification window:
   - GF(8) skew quasi-cyclic     (fold=0, idx=2..8, k=5..12, n<=128, n<=114 for k=12)
 
 Every emitted HIT is ALREADY exact-verified by zen5_skew_hunter.exe (8.6B/s GF(8),
-3.4B/s GF(9)), then immediately certified by official Magma V2.30-1
+3.4B/s GF(9)), then immediately certified by Magma V2.30-1 (online calculator)
 (`MinimumWeight` + `NumberOfWords`), hashed into `magma_status.json`, cascaded
 across all beating elementary neighbors (shorten/puncture/pad, each also Magma
 certified!), and saved to `records_wild_gf8_solo_t1.json` /
@@ -223,7 +223,7 @@ def exact_distance_rust(q, rows_str, target=0):
 
 
 def magma_certify(q, rows_str, expected_d, source_name):
-    """Official Magma V2.30-1 MinimumWeight + NumberOfWords certification + SHA-256 magma_status.json update."""
+    """Magma V2.30-1 (online calculator) MinimumWeight + NumberOfWords certification + SHA-256 magma_status.json update."""
     k = len(rows_str)
     n = len(rows_str[0])
     norm = "\n".join(s.strip() for s in rows_str)

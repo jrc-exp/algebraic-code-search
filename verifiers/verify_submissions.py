@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
 """
-Standalone zero-dependency integrity verifier for the public submission archive.
+Standalone zero-dependency integrity check for the public submission archive.
+
+This script computes NO minimum distance.  It checks bookkeeping: checksums, matrix shapes,
+that each Tier-1 matrix has a PASS entry in our own record of Magma runs (data/magma_status.json),
+and that each stated distance is above the table snapshot and the registry of 2026 releases.
+To check a distance, run the .m scripts in Magma.
 
 Checks:
   1. SHA-256 checksums in submissions/tier1_magma_verified/SHA256SUMS.txt
-     and submissions/tier2_custom_verified/SHA256SUMS.txt.
-  2. Tier 1 (337 official Magma V2.30-1 PASS codes across GF(2)-GF(9)):
+     and submissions/tier2_custom_verified/SHA256SUMS.txt.  Checksums are of the files as stored
+     in git (LF line endings); CRLF in a working copy is normalised before hashing.
+  2. Tier 1 (338 codes checked in Magma V2.30-1 across GF(2)-GF(9)):
      - Exact k x n generator-matrix dimensions and valid alphabet 0..q-1.
      - Recomputed matrix SHA-256 matches both the JSON field and a PASS entry
        in data/magma_status.json with matching (q, n, k, d).
      - Strict improvement over live codetables.de lower bounds
-       (data/codetables/codetables_gf{q}.json) and all 14 contemporary 2026
-       external disclosures (data/external_bounds_2026.json).
-     - Per-field JSON files partition tier1_all_337.json with zero duplicates.
-  3. Tier 2 (914 custom-prover verified codes: 777 GF(8) + 137 GF(9)):
+       (data/codetables/codetables_gf{q}.json) and the cells of 2026 releases in
+       data/external_bounds_2026.json.
+     - Per-field JSON files partition tier1_all_338.json with zero duplicates.
+  3. Tier 2 (914 codes checked only with our own programs: 777 GF(8) + 137 GF(9)):
      - Exact k x n generator-matrix dimensions, valid alphabet 0..q-1, and
        matching matrix SHA-256.
      - Zero (q, n, k) overlap with Tier 1.
-     - Strict improvement over live codetables.de and data/external_bounds_2026.json.
+     - Strict improvement over the codetables.de snapshot and data/external_bounds_2026.json.
+     - label_audit.json (records whose stored matrix is not the code the label names) refers to
+       existing records with matching matrix hashes.
 
 Usage:
     python verifiers/verify_submissions.py
@@ -41,11 +49,9 @@ EXPECTED_T2 = {8: 777, 9: 137}
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """SHA-256 of the file with CRLF line endings normalised to LF (the form git stores)."""
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def matrix_sha256(q: int, n: int, k: int, rows: list[str]) -> str:
@@ -157,7 +163,7 @@ def main() -> int:
     ext_prop = ext_bounds.get("propagated", {})
     magma_status = json.loads((DATA_DIR / "magma_status.json").read_text(encoding="utf-8"))
 
-    print("[2/4] Verifying Tier 1 (338 official Magma V2.30-1 PASS codes)...")
+    print("[2/4] Checking Tier 1 bookkeeping (338 codes with a recorded Magma V2.30-1 PASS)...")
     t1_all = json.loads((SUB_T1 / "tier1_all_338.json").read_text(encoding="utf-8"))
     if len(t1_all) != sum(EXPECTED_T1.values()):
         errors.append(f"Tier 1 total count {len(t1_all)} != {sum(EXPECTED_T1.values())}")
@@ -171,7 +177,7 @@ def main() -> int:
         label = f"Tier1 [{n},{k},{d}]_{q}"
         key = (q, n, k)
         if key in t1_cells:
-            errors.append(f"{label}: duplicate (q, n, k) cell in tier1_all_337.json")
+            errors.append(f"{label}: duplicate (q, n, k) cell in tier1_all_338.json")
         t1_cells.add(key)
         t1_by_q[q] = t1_by_q.get(q, 0) + 1
 
@@ -199,7 +205,7 @@ def main() -> int:
         if len(per_field) != exp_cnt:
             errors.append(f"tier1_gf{q}.json count {len(per_field)} != {exp_cnt}")
 
-    print("[3/4] Verifying Tier 2 (914 custom-prover codes: 777 GF(8) + 137 GF(9))...")
+    print("[3/4] Checking Tier 2 bookkeeping (914 custom-prover codes: 777 GF(8) + 137 GF(9))...")
     t2_cells: set[tuple[int, int, int]] = set()
     t2_counts = {8: 0, 9: 0}
     t2_subtiers = {"2A": 0, "2B": 0}
@@ -227,15 +233,33 @@ def main() -> int:
                 t2_subtiers["2B"] += 1
             errors.extend(check_matrix_and_bounds(rec, codetables, ext_prop, label))
 
+    audit_path = SUB_T2 / "label_audit.json"
+    audit_counts: dict[str, int] = {}
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        t2_files = {f: json.loads((SUB_T2 / f).read_text(encoding="utf-8"))
+                    for f in ("tier2_gf8_777.json", "tier2_gf9_137.json")}
+        for row in audit.get("records", []):
+            recs = t2_files.get(row.get("file"), [])
+            idx = row.get("index", -1)
+            if not (0 <= idx < len(recs)) or recs[idx].get("matrix_sha256") != row.get("matrix_sha256"):
+                errors.append(f"label_audit.json: entry {row.get('cell')} does not match a stored record")
+            audit_counts[row.get("status", "?")] = audit_counts.get(row.get("status", "?"), 0) + 1
+    else:
+        errors.append("Missing submissions/tier2_custom_verified/label_audit.json")
+
     print("[4/4] Summary:")
-    print(f"  Tier 1 Magma V2.30-1 PASS : {t1_magma_pass} / {len(t1_all)} "
+    print(f"  Tier 1 recorded Magma PASS: {t1_magma_pass} / {len(t1_all)} "
           f"({', '.join(f'GF({q})={t1_by_q[q]}' for q in FIELDS)})")
     print(f"  Tier 2 Custom Provers     : {sum(t2_counts.values())} "
           f"(GF(8)={t2_counts[8]}, GF(9)={t2_counts[9]}; "
           f"Tier 2A={t2_subtiers['2A']}, Tier 2B={t2_subtiers['2B']})")
-    print(f"  Total Strictly Unique     : {len(t1_all) + sum(t2_counts.values())}")
+    print(f"  Total records             : {len(t1_all) + sum(t2_counts.values())}")
+    print(f"  Tier 2 label audit        : {sum(audit_counts.values())} stored matrices are not the code "
+          f"their label names ({', '.join(f'{k}={v}' for k, v in sorted(audit_counts.items()))}); "
+          f"see LABEL_AUDIT.md")
     print(f"  External 2026 Floor Cells : {sum(len(v) for v in ext_prop.values())} "
-          f"across {len(ext_bounds.get('sources', []))} sources (0 overlaps)")
+          f"from the tracked 2026 releases (no listed record is at or below them)")
 
     if errors:
         print(f"\nFAILED with {len(errors)} error(s):")
@@ -243,7 +267,7 @@ def main() -> int:
             print(f"  - {e}")
         return 1
 
-    print("\nALL CHECKS PASSED (100% integrity, SHA-256, Magma certs, and prior-art uniqueness).")
+    print("\nALL BOOKKEEPING CHECKS PASSED. No minimum distance was computed by this script.")
     return 0
 
 

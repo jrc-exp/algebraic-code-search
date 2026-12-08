@@ -738,7 +738,7 @@ pub fn run_qecc_campaign(
     let map = records.lock().unwrap();
     export_qecc(out_json, &map);
     println!(
-        "\n=== QECC CAMPAIGN FINISHED in {:.1}s: {} VERIFIED QUANTUM WORLD RECORDS!! ===",
+        "\n=== QECC CAMPAIGN FINISHED in {:.1}s: {} quantum-code cells above the table snapshot ===",
         t0.elapsed().as_secs_f64(),
         map.len()
     );

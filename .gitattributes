@@ -1,0 +1,3 @@
+# Store and check out every text file with LF line endings, so that the SHA256SUMS lists
+# (computed on the files as stored in git) match a fresh clone on any platform.
+* text=auto eol=lf

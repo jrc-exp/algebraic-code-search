@@ -1756,7 +1756,7 @@ pub fn run_gf3_campaign_lam(
     let map = records.lock().unwrap();
     export_records3(out_json, &map);
     println!(
-        "\n=== {} CAMPAIGN FINISHED in {:.1}s: {} VERIFIED NEW WORLD RECORDS OVER GF(3)!! ===",
+        "\n=== {} CAMPAIGN FINISHED in {:.1}s: {} cells above the table snapshot over GF(3) ===",
         tag,
         t0.elapsed().as_secs_f64(),
         map.len()
