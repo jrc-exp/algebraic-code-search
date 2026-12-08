@@ -1,4 +1,4 @@
-# Tier 1 Submission Package: 337 Official Magma V2.30-1 `PASS` Linear Codes (`GF(2)`–`GF(9)`)
+# Tier 1 Submission Package: 338 Official Magma V2.30-1 `PASS` Linear Codes (`GF(2)`–`GF(9)`)
 
 **Author:** Joseph Ryan Crawford (Independent Researcher, `joseph.r.crawford@gmail.com`)  
 **Date:** 2026-12-08  
@@ -11,17 +11,17 @@
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | **`GF(2)`** | **28** | 4 | +2 | `17..26` | `magma_scripts/verify_tier1_gf2.m` | `tier1_gf2.json` |
 | **`GF(3)`** | **91** | 7 | +2 | `10..17` | `magma_scripts/verify_tier1_gf3.m` | `tier1_gf3.json` |
-| **`GF(4)`** | **64** | 3 | +2 | `9..15` | `magma_scripts/verify_tier1_gf4.m` | `tier1_gf4.json` |
+| **`GF(4)`** | **65** | 3 | +2 | `9..15` | `magma_scripts/verify_tier1_gf4.m` | `tier1_gf4.json` |
 | **`GF(5)`** | **6** | 0 | +1 | `6..11` | `magma_scripts/verify_tier1_gf5.m` | `tier1_gf5.json` |
 | **`GF(7)`** | **9** | 0 | +1 | `8..15` | `magma_scripts/verify_tier1_gf7.m` | `tier1_gf7.json` |
 | **`GF(8)`** | **102** | 3 | +2 | `7..14` | `magma_scripts/verify_tier1_gf8.m` | `tier1_gf8.json` |
 | **`GF(9)`** | **37** | 0 | +1 | `5..18` | `magma_scripts/verify_tier1_gf9.m` | `tier1_gf9.json` |
-| **TOTAL** | **337** *(332 independent + 5 credited external-parent extensions)* | **17** | **+2** | — | `magma_scripts/verify_all_tier1.m` | `tier1_all_337.json` |
+| **TOTAL** | **338** *(332 independent + 6 credited external-parent derivations)* | **17** | **+2** | — | `magma_scripts/verify_all_tier1.m` | `tier1_all_338.json` |
 
-## Credits for External-Parent Extensions
+## Credits for External-Parent Derivations
 
-Of the 337 Tier-1 Magma `PASS` codes, **332** are fully independent constructions and **5** are explicitly credited extensions of published parent matrices:
-- **4 codes in `GF(4)`** (`[196,13,123]_4` extending `[195,13,122]_4`, and `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4` extending `[191,14,117]_4`): 1–3 column extensions of **Ignacio Bolívar Centeno's** public matrices ([DOI 10.5281/zenodo.23989998](https://doi.org/10.5281/zenodo.23989998), commit `d1983b62`).
+Of the 338 Tier-1 Magma `PASS` codes, **332** are fully independent constructions and **6** are explicitly credited derivations from published parent matrices:
+- **5 codes in `GF(4)`** (`[196,13,123]_4` extending `[195,13,122]_4`; `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4` extending `[191,14,117]_4`; and `[191,13,120]_4` via 2-dual-word Construction Y1 hyperplane subcode of `[194,14,120]_4`): derived from **Ignacio Bolívar Centeno's** public matrices ([DOI 10.5281/zenodo.23989998](https://doi.org/10.5281/zenodo.23989998), commit `d1983b62`).
 - **1 code in `GF(3)`** (`[190,12,109]_3`): 8-column Fourier extension of a public `codetables.de` construction (`BKLC.php?q=3&n=182&k=12`).
 
 ## How to Replay in Magma
@@ -29,7 +29,7 @@ Of the 337 Tier-1 Magma `PASS` codes, **332** are fully independent construction
 ```bash
 # Verify one field at a time:
 magma magma_scripts/verify_tier1_gf8.m
-# Or verify all 337 Tier-1 codes in one run (local Magma installation):
+# Or verify all 338 Tier-1 codes in one run (local Magma installation):
 cd magma_scripts && magma verify_all_tier1.m
 ```
 

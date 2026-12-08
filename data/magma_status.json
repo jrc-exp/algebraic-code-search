@@ -4198,5 +4198,16 @@
     "source": "records_wild_gf9_magma_backlog.json",
     "verification_log": "experiments/magma_backlog/attempts.jsonl",
     "verified_at": "2026-12-07"
+  },
+  "35f1a33baa3e25ab5c1ee8ff12293a83f9ae4ae3151a14bdd06f7f6d5eb9458e": {
+    "q": 4,
+    "n": 191,
+    "k": 13,
+    "d": 120,
+    "A_d": 15624,
+    "status": "PASS",
+    "magma_version": "V2.30-1",
+    "source": "vein_b1_y1_gf4",
+    "verified_at": "2026-12-08 08:25:58"
   }
 }

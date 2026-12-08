@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software or the verified generator matrices in your research, please cite this repository."
-title: "New Best-Known Linear Codes over GF(2)-GF(9): 337 Official Magma V2.30-1 Certified Records and 914 Higher-Dimension Custom-Prover Records"
+title: "New Best-Known Linear Codes over GF(2)-GF(9): 338 Official Magma V2.30-1 Certified Records and 914 Higher-Dimension Custom-Prover Records"
 authors:
   - family-names: "Crawford"
     given-names: "Joseph Ryan"
     email: "joseph.r.crawford@gmail.com"
 date-released: 2026-12-08
-version: "2.0.0"
+version: "2.0.1"
 license: MIT
 repository-code: "https://github.com/jrc-exp/algebraic-code-search"
 doi: "10.5281/zenodo.24972836"

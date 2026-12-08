@@ -36,7 +36,7 @@ SUB_T2 = ROOT / "submissions" / "tier2_custom_verified"
 DATA_DIR = ROOT / "data"
 
 FIELDS = [2, 3, 4, 5, 7, 8, 9]
-EXPECTED_T1 = {2: 28, 3: 91, 4: 64, 5: 6, 7: 9, 8: 102, 9: 37}
+EXPECTED_T1 = {2: 28, 3: 91, 4: 65, 5: 6, 7: 9, 8: 102, 9: 37}
 EXPECTED_T2 = {8: 777, 9: 137}
 
 
@@ -157,8 +157,8 @@ def main() -> int:
     ext_prop = ext_bounds.get("propagated", {})
     magma_status = json.loads((DATA_DIR / "magma_status.json").read_text(encoding="utf-8"))
 
-    print("[2/4] Verifying Tier 1 (337 official Magma V2.30-1 PASS codes)...")
-    t1_all = json.loads((SUB_T1 / "tier1_all_337.json").read_text(encoding="utf-8"))
+    print("[2/4] Verifying Tier 1 (338 official Magma V2.30-1 PASS codes)...")
+    t1_all = json.loads((SUB_T1 / "tier1_all_338.json").read_text(encoding="utf-8"))
     if len(t1_all) != sum(EXPECTED_T1.values()):
         errors.append(f"Tier 1 total count {len(t1_all)} != {sum(EXPECTED_T1.values())}")
 

@@ -1,4 +1,4 @@
-# Technique-to-Results Breakdown (1,251 Strictly Unique Linear Code Records)
+# Technique-to-Results Breakdown (1,252 Strictly Unique Linear Code Records)
 
 **Author:** Joseph Ryan Crawford (Independent Researcher, `joseph.r.crawford@gmail.com`)  
 **Date:** 2026-12-08  
@@ -8,10 +8,10 @@
 
 | Evidence Tier | Count | Fields | Verification Standard | Submission Target |
 | :--- | :---: | :--- | :--- | :--- |
-| **Tier 1 — Magma Certified** | **337** | `GF(2)`–`GF(9)` (all 7) | Official **Magma V2.30-1** `MinimumWeight` + `NumberOfWords` (`PASS`) | **`codetables.de`** (primary `.m` files), GitHub, Zenodo |
+| **Tier 1 — Magma Certified** | **338** | `GF(2)`–`GF(9)` (all 7) | Official **Magma V2.30-1** `MinimumWeight` + `NumberOfWords` (`PASS`) | **`codetables.de`** (primary `.m` files), GitHub, Zenodo |
 | **Tier 2A — Dual-Program Exact Proofs** | **362** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Two zero-shared-code exact provers (AVX-512 BZ + independent staircase/enumerator) | **`codetables.de`** (separate Tier-2 `.m` files), GitHub, Zenodo |
 | **Tier 2B — Single-Program GPU/BZ Proofs** | **552** | `GF(8)` (`k>=13`), `GF(9)` (`k>=12`) | Bit-sliced RTX 5070 Ti CUDA exact Brouwer–Zimmermann & Ore-ring provers | **`codetables.de`** (separate Tier-2 `.m` files), GitHub, Zenodo |
-| **Grand Total (Strictly Unique)** | **1,251** | All 7 fields | `0` overlap with `codetables.de` or 2026 arXiv preprints | — |
+| **Grand Total (Strictly Unique)** | **1,252** | All 7 fields | `0` overlap with `codetables.de` or 2026 arXiv preprints | — |
 
 ---
 
@@ -27,8 +27,8 @@
 | **6. Odd-Characteristic Planar / PN-Function Codes** | `GF(3)` | **3** | 0 | **3** | 0 | `[219,11,132]_3` (+1), `[208,11,124]_3` (+1), `[197,11,116]_3` (+1) |
 | **7. Abelian & Non-Abelian Group-Algebra Codes** | `GF(4)` | **7** | 0 | **7** | 0 | `[231,10,156]_4` (+1), `[230,10,155]_4` (+1), `[229,10,154]_4` (+1) |
 | **8. CRT Weight-Table QC/QT + Construction X & Column Uplift** | `GF(2)`, `GF(3)`, `GF(4)`, `GF(5)`, `GF(7)`, `GF(8)` | **95** | **2** (`0` / `2`) | **97** | 5 | `[210,13,120]_3` (+2), `[209,13,119]_3` (+2), `[176,10,116]_4` (+2) |
-| **9. Extensions of External Published Parents (Credited)** | `GF(3)`, `GF(4)` | **5** | 0 | **5** | 0 | `[196,13,123]_4` (+1), `[194,14,120]_4` (+1), `[193,14,119]_4` (+1) |
-| **TOTAL** | **All 7 fields** | **337** | **914** (`362` / `552`) | **1,251** | **237** | — |
+| **9. Extensions of External Published Parents (Credited)** | `GF(3)`, `GF(4)` | **6** | 0 | **6** | 0 | `[191,13,120]_4` (+2 Grassl / +1 2026), `[196,13,123]_4` (+1), `[194,14,120]_4` (+1) |
+| **TOTAL** | **All 7 fields** | **338** | **914** (`362` / `552`) | **1,252** | **237** | — |
 
 ---
 
@@ -38,7 +38,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`GF(2)`** | **28** | 0 | 0 | **28** | 4 | +2 | `17..26` | — |
 | **`GF(3)`** | **91** | 0 | 0 | **91** | 7 | +2 | `10..17` | — |
-| **`GF(4)`** | **64** | 0 | 0 | **64** | 3 | +2 | `9..15` | — |
+| **`GF(4)`** | **65** | 0 | 0 | **65** | 3 | +2 | `9..15` | — |
 | **`GF(5)`** | **6** | 0 | 0 | **6** | 0 | +1 | `6..11` | — |
 | **`GF(7)`** | **9** | 0 | 0 | **9** | 0 | +1 | `8..15` | — |
 | **`GF(8)`** | **102** | 241 | 536 | **879** | 223 | +3 | `7..14` | `13..59` |
@@ -65,4 +65,4 @@
 8. **CRT Weight-Table Quasi-Cyclic / Quasi-Twisted + Construction X & Column Uplift (`8`) (`engines/crt_qt/`, `engines/lifting/`):**  
    Chinese Remainder Theorem weight-table decomposition of $\mathbb{F}_q[x]/(h(x))$ with descending orbit-strata pruning, exact branch-and-bound Construction X tails, and exact 1-column projective uplift / smart puncturing (`uplift_scan.py`, `chain_lift.py`, `shorten_lift.py`).
 9. **Extensions of External Published Parents (`9`) (`engines/lifting/chain_lift.py`):**  
-   Explicitly separated and credited extensions built on publicly released parent matrices: **4 `GF(4)` codes** (`[196,13,123]_4` from `[195,13,122]_4`; `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4` from `[191,14,117]_4`) extending Ignacio Bolívar Centeno's public matrices ([DOI 10.5281/zenodo.23989998](https://doi.org/10.5281/zenodo.23989998)), and **1 `GF(3)` code** (`[190,12,109]_3`) extending a public `codetables.de` parent (`[182,12,105]_3`).
+   Explicitly separated and credited derivations built on publicly released parent matrices: **5 `GF(4)` codes** (`[196,13,123]_4` from `[195,13,122]_4`; `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4` and its 2-dual-word Construction Y1 hyperplane subcode `[191,13,120]_4` from `[191,14,117]_4`) built on Ignacio Bolívar Centeno's public matrices ([DOI 10.5281/zenodo.23989998](https://doi.org/10.5281/zenodo.23989998)), and **1 `GF(3)` code** (`[190,12,109]_3`) extending a public `codetables.de` parent (`[182,12,105]_3`).

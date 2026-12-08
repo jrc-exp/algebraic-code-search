@@ -2,7 +2,7 @@
 
 Linear code lower bounds are a cumulative, forty-year community effort. Every improvement reported in this repository is measured against both live [`codetables.de`](http://www.codetables.de/BKLC/index.html) tables and **`14` contemporary 2026 arXiv, GitHub, and Zenodo releases** tracked in [`data/external_bounds_2026.json`](../data/external_bounds_2026.json) (`457` propagated external cells as of December 8, 2026).
 
-Across **`1,323`** locally discovered table-beating cells, **`72`** independently rediscovered cells that tie or fall below an earlier 2026 community release are **explicitly excluded and credited**, leaving **`1,251` strictly unique improvements** (`337` Tier-1 Magma `PASS` + `914` Tier-2 custom-prover verified).
+Across **`1,324`** locally discovered table-beating cells, **`72`** independently rediscovered cells that tie or fall below an earlier 2026 community release are **explicitly excluded and credited**, leaving **`1,252` strictly unique improvements** (`338` Tier-1 Magma `PASS` + `914` Tier-2 custom-prover verified).
 
 ---
 
@@ -31,7 +31,7 @@ The autumn/winter 2026 coding-theory "gold rush" saw rapid parallel discoveries 
 | **M. Seddas et al. (`LinCodeEvolve`)** | Sep 29 | `GF(2)` | 0 | Evolutionary/LLM-assisted binary constructions raising 22 cells. | [arXiv:2609.37056](https://arxiv.org/abs/2609.37056) |
 | **Vidit Patankar (`vidigoat`)** | Oct 15–16 | `GF(5)` | **3** | Seven `GF(5)` linear code records; 3 local overlaps excluded. | [GitHub](https://github.com/vidigoat/optimization-records/commit/5829b492) |
 | **Arhan Canlı (`Quantavane`)** | Oct 24–Nov 10 | `GF(3)`–`GF(9)` | 0 | Broad cross-field QT/QC registry. | [GitHub](https://github.com/arhancanli/quantavane-records) |
-| **Ignacio Bolívar Centeno** | Nov 5 | `GF(4)` | **11** | 13 factor-defined nested QC + Construction X matrices. **Direct parent credit:** 4 Tier-1 `GF(4)` records (`[196,13,123]_4`, `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4`) explicitly extend his `[195,13,122]_4` and `[191,14,117]_4` matrices (`commit d1983b62`). | [Zenodo 23989998](https://doi.org/10.5281/zenodo.23989998) · [GitHub](https://github.com/IgnacioBolivarCenteno/linear-code-records) |
+| **Ignacio Bolívar Centeno** | Nov 5 | `GF(4)` | **11** | 13 factor-defined nested QC + Construction X matrices. **Direct parent credit:** 5 Tier-1 `GF(4)` records (`[196,13,123]_4`, `[192,14,118]_4`, `[193,14,119]_4`, `[194,14,120]_4`, and its Construction Y1 subcode `[191,13,120]_4`) explicitly derive from his `[195,13,122]_4` and `[191,14,117]_4` matrices (`commit d1983b62`). | [Zenodo 23989998](https://doi.org/10.5281/zenodo.23989998) · [GitHub](https://github.com/IgnacioBolivarCenteno/linear-code-records) |
 | **Ricardo Pinho** | Nov 6–8 | `GF(5)`, `GF(9)` | 0 | `GF(5)` and `GF(9)` code certificates. | [GitHub](https://github.com/rpinho/math-certificates) |
 | **Radu Cochinescu** | Nov 10–12 | `GF(7)`–`GF(9)` | **3** | `GF(7)`, `GF(8)`, `GF(9)` records; 3 local `GF(7)` overlaps excluded. | [arXiv:2611.14433](https://arxiv.org/abs/2611.14433) · [GitHub](https://github.com/cochinescu/linear-code-records) |
 | **Anuj Kumar** | Nov 16 | `GF(2)` | 0 | Five binary linear code matrices. | [generalised.si](https://generalised.si/research/candidate-binary-codes) |
