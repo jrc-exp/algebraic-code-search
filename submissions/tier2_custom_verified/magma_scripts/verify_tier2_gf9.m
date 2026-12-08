@@ -1,7 +1,8 @@
-// Magma script for the Tier-2 records over GF(9).  NOT RUN BY US.
+// Magma script for the Tier-2 records over GF(9).  NOT RUN BY US AS A WHOLE.
 // Author: Joseph Ryan Crawford (Independent Researcher, joseph.r.crawford@gmail.com)
-// These records were checked only with our own programs, never in Magma: each MinimumWeight call
-// below is expected to need far more than the 120 s the Sydney online calculator allows.  The
+// These records were checked with our own programs.  Each MinimumWeight call below needs more
+// than the 120 s the Sydney online calculator allows, and most are expected to need far more.
+// We have run 0 of the blocks below in Magma; each of those is marked "Run in Magma".  The
 // script is for a local Magma installation.  See submissions/tier2_custom_verified/README.md.
 // Count: 137 records (121 Tier 2A: two of our own programs; 16 Tier 2B: one of our own programs)
 // Assertion: "dm eq d" for the 137 records stored with a codeword of weight d,
@@ -28,9 +29,10 @@ s := "21746012360523501324047130482106737038840858005080004120148623122556367750
 M := Matrix(F, 12, 100, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 100 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 68;
-printf "PASS #001 [%o,%o,%o]_9 (claimed eq 68, Tier 2A)\n", 100, 12, dm;
+printf "PASS #001 [%o,%o,%o]_9 (claimed eq 68, Tier 2A) in %o s\n", 100, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #002 [101, 12, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -49,9 +51,10 @@ s := "10000000000083885524028655758287830126567252415872563608450858300654440171
 M := Matrix(F, 12, 101, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 101 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #002 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 101, 12, dm;
+printf "PASS #002 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 101, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #003 [102, 12, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -70,9 +73,10 @@ s := "10000000000083885524028655758287830126567252415872563608450858300654440171
 M := Matrix(F, 12, 102, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 102 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #003 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 102, 12, dm;
+printf "PASS #003 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 102, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #004 [103, 12, 71]_9 (codetables LB=70, 2026 floor=70, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -91,9 +95,10 @@ s := "10000000000083885524028655758287830126567252415872563608450858300654440171
 M := Matrix(F, 12, 103, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 103 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 71;
-printf "PASS #004 [%o,%o,%o]_9 (claimed eq 71, Tier 2A)\n", 103, 12, dm;
+printf "PASS #004 [%o,%o,%o]_9 (claimed eq 71, Tier 2A) in %o s\n", 103, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #005 [104, 12, 72]_9 (codetables LB=71, 2026 floor=71, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -112,9 +117,10 @@ s := "10020305070307030308050781772184465023571474412566307771006154050706704643
 M := Matrix(F, 12, 104, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 104 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 72;
-printf "PASS #005 [%o,%o,%o]_9 (claimed eq 72, Tier 2A)\n", 104, 12, dm;
+printf "PASS #005 [%o,%o,%o]_9 (claimed eq 72, Tier 2A) in %o s\n", 104, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #006 [105, 12, 72]_9 (codetables LB=71, 2026 floor=71, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -133,9 +139,10 @@ s := "10000000000083885524028655758287830126567252415872563608450858300654440171
 M := Matrix(F, 12, 105, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 105 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 72;
-printf "PASS #006 [%o,%o,%o]_9 (claimed eq 72, Tier 2A)\n", 105, 12, dm;
+printf "PASS #006 [%o,%o,%o]_9 (claimed eq 72, Tier 2A) in %o s\n", 105, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #007 [107, 12, 73]_9 (codetables LB=72, 2026 floor=72, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -154,9 +161,10 @@ s := "18000600040306070057667414020873002374087570423210481740465558824710148183
 M := Matrix(F, 12, 107, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 107 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 73;
-printf "PASS #007 [%o,%o,%o]_9 (claimed eq 73, Tier 2A)\n", 107, 12, dm;
+printf "PASS #007 [%o,%o,%o]_9 (claimed eq 73, Tier 2A) in %o s\n", 107, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #008 [108, 12, 74]_9 (codetables LB=73, 2026 floor=73, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -175,9 +183,10 @@ s := "18505800002200603005705104307702605175346501575257585880256532306015068030
 M := Matrix(F, 12, 108, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 108 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 74;
-printf "PASS #008 [%o,%o,%o]_9 (claimed eq 74, Tier 2A)\n", 108, 12, dm;
+printf "PASS #008 [%o,%o,%o]_9 (claimed eq 74, Tier 2A) in %o s\n", 108, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #009 [109, 12, 75]_9 (codetables LB=74, 2026 floor=74, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -196,9 +205,10 @@ s := "10000000000084512623717665355252756336828426602683331431108585314735445356
 M := Matrix(F, 12, 109, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 109 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 75;
-printf "PASS #009 [%o,%o,%o]_9 (claimed eq 75, Tier 2A)\n", 109, 12, dm;
+printf "PASS #009 [%o,%o,%o]_9 (claimed eq 75, Tier 2A) in %o s\n", 109, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #010 [110, 12, 76]_9 (codetables LB=75, 2026 floor=75, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -217,9 +227,10 @@ s := "15143077160425405118034650513507220081850223602633082320445710502074637770
 M := Matrix(F, 12, 110, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 110 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 76;
-printf "PASS #010 [%o,%o,%o]_9 (claimed eq 76, Tier 2A)\n", 110, 12, dm;
+printf "PASS #010 [%o,%o,%o]_9 (claimed eq 76, Tier 2A) in %o s\n", 110, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #011 [111, 12, 77]_9 (codetables LB=76, 2026 floor=76, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -239,9 +250,10 @@ s := "10000000000066706237046140557316544077312214716176673463788882887851272188
 M := Matrix(F, 12, 111, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 111 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 77;
-printf "PASS #011 [%o,%o,%o]_9 (claimed eq 77, Tier 2A)\n", 111, 12, dm;
+printf "PASS #011 [%o,%o,%o]_9 (claimed eq 77, Tier 2A) in %o s\n", 111, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #012 [112, 12, 78]_9 (codetables LB=77, 2026 floor=77, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -261,9 +273,10 @@ s := "11550848024707010717026308510721011305850274032613704065371025780033386540
 M := Matrix(F, 12, 112, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 112 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 78;
-printf "PASS #012 [%o,%o,%o]_9 (claimed eq 78, Tier 2A)\n", 112, 12, dm;
+printf "PASS #012 [%o,%o,%o]_9 (claimed eq 78, Tier 2A) in %o s\n", 112, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #013 [113, 12, 78]_9 (codetables LB=77, 2026 floor=77, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -283,9 +296,10 @@ s := "10000000000066706237046140557316544077312214716176673463788882887851272188
 M := Matrix(F, 12, 113, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 113 and Dimension(C) eq 12 and Rank(M) eq 12;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 78;
-printf "PASS #013 [%o,%o,%o]_9 (claimed eq 78, Tier 2A)\n", 113, 12, dm;
+printf "PASS #013 [%o,%o,%o]_9 (claimed eq 78, Tier 2A) in %o s\n", 113, 12, dm, Cputime(t0);
 passed +:= 1;
 
 // #014 [102, 13, 68]_9 (codetables LB=67, 2026 floor=67, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -305,9 +319,10 @@ s := "10000000000002543128241314538437211872335554057526132858485707756641672322
 M := Matrix(F, 13, 102, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 102 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 68;
-printf "PASS #014 [%o,%o,%o]_9 (claimed eq 68, Tier 2A)\n", 102, 13, dm;
+printf "PASS #014 [%o,%o,%o]_9 (claimed eq 68, Tier 2A) in %o s\n", 102, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #015 [103, 13, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -327,9 +342,10 @@ s := "10000000000002543128241314538437211872335554057526132858485707756641672322
 M := Matrix(F, 13, 103, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 103 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #015 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 103, 13, dm;
+printf "PASS #015 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 103, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #016 [104, 13, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -349,9 +365,10 @@ s := "12010407000604000401030103353725421557635112362457578251626236716077200514
 M := Matrix(F, 13, 104, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 104 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #016 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 104, 13, dm;
+printf "PASS #016 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 104, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #017 [106, 13, 71]_9 (codetables LB=70, 2026 floor=70, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -371,9 +388,10 @@ s := "10020305070307030308050781772184465023571474412566307771006154050706704643
 M := Matrix(F, 13, 106, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 106 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 71;
-printf "PASS #017 [%o,%o,%o]_9 (claimed eq 71, Tier 2A)\n", 106, 13, dm;
+printf "PASS #017 [%o,%o,%o]_9 (claimed eq 71, Tier 2A) in %o s\n", 106, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #018 [107, 13, 72]_9 (codetables LB=71, 2026 floor=71, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -393,9 +411,10 @@ s := "10020305070307030308050781772184465023571474412566307771006154050706704643
 M := Matrix(F, 13, 107, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 107 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 72;
-printf "PASS #018 [%o,%o,%o]_9 (claimed eq 72, Tier 2A)\n", 107, 13, dm;
+printf "PASS #018 [%o,%o,%o]_9 (claimed eq 72, Tier 2A) in %o s\n", 107, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #019 [110, 13, 74]_9 (codetables LB=73, 2026 floor=73, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -415,9 +434,10 @@ s := "10000000000002441247110043273480322535267337320618238702201087817060741303
 M := Matrix(F, 13, 110, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 110 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 74;
-printf "PASS #019 [%o,%o,%o]_9 (claimed eq 74, Tier 2A)\n", 110, 13, dm;
+printf "PASS #019 [%o,%o,%o]_9 (claimed eq 74, Tier 2A) in %o s\n", 110, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #020 [111, 13, 75]_9 (codetables LB=74, 2026 floor=74, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -438,9 +458,10 @@ s := "10000000000001173824360550666851532138814570761052253146075526287351068446
 M := Matrix(F, 13, 111, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 111 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 75;
-printf "PASS #020 [%o,%o,%o]_9 (claimed eq 75, Tier 2A)\n", 111, 13, dm;
+printf "PASS #020 [%o,%o,%o]_9 (claimed eq 75, Tier 2A) in %o s\n", 111, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #021 [112, 13, 76]_9 (codetables LB=75, 2026 floor=75, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -461,9 +482,10 @@ s := "17000708040507050002030006534410360504173442226581456426213778242502485774
 M := Matrix(F, 13, 112, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 112 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 76;
-printf "PASS #021 [%o,%o,%o]_9 (claimed eq 76, Tier 2A)\n", 112, 13, dm;
+printf "PASS #021 [%o,%o,%o]_9 (claimed eq 76, Tier 2A) in %o s\n", 112, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #022 [126, 13, 87]_9 (codetables LB=86, 2026 floor=86, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -485,9 +507,10 @@ s := "14767760881625010303407122750445725044760805678820631677030385800060110434
 M := Matrix(F, 13, 126, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 126 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 87;
-printf "PASS #022 [%o,%o,%o]_9 (claimed eq 87, Tier 2A)\n", 126, 13, dm;
+printf "PASS #022 [%o,%o,%o]_9 (claimed eq 87, Tier 2A) in %o s\n", 126, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #023 [127, 13, 88]_9 (codetables LB=87, 2026 floor=87, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -509,9 +532,10 @@ s := "10000000000000036638754374270225341108357740056570057782244771768751560275
 M := Matrix(F, 13, 127, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 127 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 88;
-printf "PASS #023 [%o,%o,%o]_9 (claimed eq 88, Tier 2A)\n", 127, 13, dm;
+printf "PASS #023 [%o,%o,%o]_9 (claimed eq 88, Tier 2A) in %o s\n", 127, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #024 [128, 13, 89]_9 (codetables LB=88, 2026 floor=88, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -533,9 +557,10 @@ s := "12830715043601200680076600660867026304630605064701156313222133844438562800
 M := Matrix(F, 13, 128, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 128 and Dimension(C) eq 13 and Rank(M) eq 13;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 89;
-printf "PASS #024 [%o,%o,%o]_9 (claimed eq 89, Tier 2A)\n", 128, 13, dm;
+printf "PASS #024 [%o,%o,%o]_9 (claimed eq 89, Tier 2A) in %o s\n", 128, 13, dm, Cputime(t0);
 passed +:= 1;
 
 // #025 [96, 14, 62]_9 (codetables LB=61, 2026 floor=61, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -555,9 +580,10 @@ s := "15030306060300010603060204062765502614371713662853616251277013412821216158
 M := Matrix(F, 14, 96, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 96 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 62;
-printf "PASS #025 [%o,%o,%o]_9 (claimed eq 62, Tier 2A)\n", 96, 14, dm;
+printf "PASS #025 [%o,%o,%o]_9 (claimed eq 62, Tier 2A) in %o s\n", 96, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #026 [98, 14, 63]_9 (codetables LB=62, 2026 floor=62, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -577,9 +603,10 @@ s := "15424650625838035021303177030877605002555604816180537011054083002672100202
 M := Matrix(F, 14, 98, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 98 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 63;
-printf "PASS #026 [%o,%o,%o]_9 (claimed eq 63, Tier 2A)\n", 98, 14, dm;
+printf "PASS #026 [%o,%o,%o]_9 (claimed eq 63, Tier 2A) in %o s\n", 98, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #027 [99, 14, 64]_9 (codetables LB=63, 2026 floor=63, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -599,9 +626,10 @@ s := "10000000000000268348522845633157373484654837528054584178178448152242540181
 M := Matrix(F, 14, 99, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 99 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 64;
-printf "PASS #027 [%o,%o,%o]_9 (claimed eq 64, Tier 2A)\n", 99, 14, dm;
+printf "PASS #027 [%o,%o,%o]_9 (claimed eq 64, Tier 2A) in %o s\n", 99, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #028 [100, 14, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -621,9 +649,10 @@ s := "20477065760386201505045870245706583027750644503086080260505203230062128551
 M := Matrix(F, 14, 100, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 100 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #028 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 100, 14, dm;
+printf "PASS #028 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 100, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #029 [105, 14, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -644,9 +673,10 @@ s := "22477735531787041478528203525060711867022813051371302031420833611201401702
 M := Matrix(F, 14, 105, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 105 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #029 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 105, 14, dm;
+printf "PASS #029 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 105, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #030 [106, 14, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -667,9 +697,10 @@ s := "12010407000604000401030103353725421557635112362457578251626236716077200514
 M := Matrix(F, 14, 106, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 106 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #030 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 106, 14, dm;
+printf "PASS #030 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 106, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #031 [110, 14, 73]_9 (codetables LB=72, 2026 floor=72, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -690,9 +721,10 @@ s := "10000000000000718561850736480022472632551425242365241484156758537612523580
 M := Matrix(F, 14, 110, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 110 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 73;
-printf "PASS #031 [%o,%o,%o]_9 (claimed eq 73, Tier 2A)\n", 110, 14, dm;
+printf "PASS #031 [%o,%o,%o]_9 (claimed eq 73, Tier 2A) in %o s\n", 110, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #032 [111, 14, 74]_9 (codetables LB=73, 2026 floor=73, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -713,9 +745,10 @@ s := "10000000000000718561850736480022472632551425242365241484156758537612523580
 M := Matrix(F, 14, 111, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 111 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 74;
-printf "PASS #032 [%o,%o,%o]_9 (claimed eq 74, Tier 2A)\n", 111, 14, dm;
+printf "PASS #032 [%o,%o,%o]_9 (claimed eq 74, Tier 2A) in %o s\n", 111, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #033 [112, 14, 75]_9 (codetables LB=74, 2026 floor=74, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -737,9 +770,10 @@ s := "25000704030800040403050003026664177182286035200312277687882438556142252725
 M := Matrix(F, 14, 112, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 112 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 75;
-printf "PASS #033 [%o,%o,%o]_9 (claimed eq 75, Tier 2A)\n", 112, 14, dm;
+printf "PASS #033 [%o,%o,%o]_9 (claimed eq 75, Tier 2A) in %o s\n", 112, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #034 [128, 14, 87]_9 (codetables LB=86, 2026 floor=86, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -762,9 +796,10 @@ s := "14280680017102210747014500530380076804830446008508840753854717210053227054
 M := Matrix(F, 14, 128, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 128 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 87;
-printf "PASS #034 [%o,%o,%o]_9 (claimed eq 87, Tier 2A)\n", 128, 14, dm;
+printf "PASS #034 [%o,%o,%o]_9 (claimed eq 87, Tier 2A) in %o s\n", 128, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #035 [129, 14, 88]_9 (codetables LB=87, 2026 floor=87, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -788,9 +823,10 @@ s := "12830715043601200680076600660867026304630605064701156313222133844438562800
 M := Matrix(F, 14, 129, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 129 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 88;
-printf "PASS #035 [%o,%o,%o]_9 (claimed eq 88, Tier 2A)\n", 129, 14, dm;
+printf "PASS #035 [%o,%o,%o]_9 (claimed eq 88, Tier 2A) in %o s\n", 129, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #036 [130, 14, 89]_9 (codetables LB=88, 2026 floor=88, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -814,9 +850,10 @@ s := "12830715043601200680076600660867026304630605064701156313222133844438562800
 M := Matrix(F, 14, 130, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 130 and Dimension(C) eq 14 and Rank(M) eq 14;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 89;
-printf "PASS #036 [%o,%o,%o]_9 (claimed eq 89, Tier 2A)\n", 130, 14, dm;
+printf "PASS #036 [%o,%o,%o]_9 (claimed eq 89, Tier 2A) in %o s\n", 130, 14, dm, Cputime(t0);
 passed +:= 1;
 
 // #037 [101, 15, 64]_9 (codetables LB=63, 2026 floor=63, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -837,9 +874,10 @@ s := "10000000000000017455580556321758361710337703654370820710203857107161121753
 M := Matrix(F, 15, 101, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 101 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 64;
-printf "PASS #037 [%o,%o,%o]_9 (claimed eq 64, Tier 2A)\n", 101, 15, dm;
+printf "PASS #037 [%o,%o,%o]_9 (claimed eq 64, Tier 2A) in %o s\n", 101, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #038 [102, 15, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -860,9 +898,10 @@ s := "10000000000000076456781806448266760048547803710320676183476304266282501787
 M := Matrix(F, 15, 102, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 102 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #038 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 102, 15, dm;
+printf "PASS #038 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 102, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #039 [103, 15, 66]_9 (codetables LB=65, 2026 floor=65, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -883,9 +922,10 @@ s := "10000000000000076456781806448266760048547803710320676183476304266282501787
 M := Matrix(F, 15, 103, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 103 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 66;
-printf "PASS #039 [%o,%o,%o]_9 (claimed eq 66, Tier 2A)\n", 103, 15, dm;
+printf "PASS #039 [%o,%o,%o]_9 (claimed eq 66, Tier 2A) in %o s\n", 103, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #040 [104, 15, 67]_9 (codetables LB=66, 2026 floor=66, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -906,9 +946,10 @@ s := "12010500050604070506030402000128861702106314023011324758883068320102308302
 M := Matrix(F, 15, 104, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 104 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 67;
-printf "PASS #040 [%o,%o,%o]_9 (claimed eq 67, Tier 2A)\n", 104, 15, dm;
+printf "PASS #040 [%o,%o,%o]_9 (claimed eq 67, Tier 2A) in %o s\n", 104, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #041 [106, 15, 68]_9 (codetables LB=67, 2026 floor=67, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -930,9 +971,10 @@ s := "10000000000000073811470160535852573670721880118223370164600502468623677250
 M := Matrix(F, 15, 106, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 106 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 68;
-printf "PASS #041 [%o,%o,%o]_9 (claimed eq 68, Tier 2A)\n", 106, 15, dm;
+printf "PASS #041 [%o,%o,%o]_9 (claimed eq 68, Tier 2A) in %o s\n", 106, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #042 [107, 15, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -954,9 +996,10 @@ s := "10000000000000073811470160535852573670721880118223370164600502468623677250
 M := Matrix(F, 15, 107, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 107 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #042 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 107, 15, dm;
+printf "PASS #042 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 107, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #043 [108, 15, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -978,9 +1021,10 @@ s := "11301206601100602106707706504507302103003408222661352514721132341383706508
 M := Matrix(F, 15, 108, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 108 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #043 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 108, 15, dm;
+printf "PASS #043 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 108, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #044 [126, 15, 84]_9 (codetables LB=83, 2026 floor=83, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1004,9 +1048,10 @@ s := "10346870246366720317116551258431111014340306317505064301784207212308716107
 M := Matrix(F, 15, 126, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 126 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 84;
-printf "PASS #044 [%o,%o,%o]_9 (claimed eq 84, Tier 2A)\n", 126, 15, dm;
+printf "PASS #044 [%o,%o,%o]_9 (claimed eq 84, Tier 2A) in %o s\n", 126, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #045 [127, 15, 85]_9 (codetables LB=84, 2026 floor=84, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1030,9 +1075,10 @@ s := "10000000000000016713537086634710216507211571626404862184804200722208553578
 M := Matrix(F, 15, 127, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 127 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 85;
-printf "PASS #045 [%o,%o,%o]_9 (claimed eq 85, Tier 2A)\n", 127, 15, dm;
+printf "PASS #045 [%o,%o,%o]_9 (claimed eq 85, Tier 2A) in %o s\n", 127, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #046 [128, 15, 86]_9 (codetables LB=85, 2026 floor=85, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1056,9 +1102,10 @@ s := "17080803010301080405000302010586438548333303278151422341534610388223804506
 M := Matrix(F, 15, 128, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 128 and Dimension(C) eq 15 and Rank(M) eq 15;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 86;
-printf "PASS #046 [%o,%o,%o]_9 (claimed eq 86, Tier 2A)\n", 128, 15, dm;
+printf "PASS #046 [%o,%o,%o]_9 (claimed eq 86, Tier 2A) in %o s\n", 128, 15, dm, Cputime(t0);
 passed +:= 1;
 
 // #047 [92, 16, 57]_9 (codetables LB=56, 2026 floor=56, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1079,9 +1126,10 @@ s := "21701274132682261248471412488826116020847725845568858601027480842570130444
 M := Matrix(F, 16, 92, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 92 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 57;
-printf "PASS #047 [%o,%o,%o]_9 (claimed eq 57, Tier 2A)\n", 92, 16, dm;
+printf "PASS #047 [%o,%o,%o]_9 (claimed eq 57, Tier 2A) in %o s\n", 92, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #048 [93, 16, 57]_9 (codetables LB=56, 2026 floor=56, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1102,9 +1150,10 @@ s := "21701274132682261248471412488826116020847725845568858601027480842570130444
 M := Matrix(F, 16, 93, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 93 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 57;
-printf "PASS #048 [%o,%o,%o]_9 (claimed eq 57, Tier 2A)\n", 93, 16, dm;
+printf "PASS #048 [%o,%o,%o]_9 (claimed eq 57, Tier 2A) in %o s\n", 93, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #049 [101, 16, 63]_9 (codetables LB=62, 2026 floor=62, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1126,9 +1175,10 @@ s := "10000000000000001831256360463812267848645487338541442115601434143466454436
 M := Matrix(F, 16, 101, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 101 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 63;
-printf "PASS #049 [%o,%o,%o]_9 (claimed eq 63, Tier 2A)\n", 101, 16, dm;
+printf "PASS #049 [%o,%o,%o]_9 (claimed eq 63, Tier 2A) in %o s\n", 101, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #050 [102, 16, 64]_9 (codetables LB=63, 2026 floor=63, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1150,9 +1200,10 @@ s := "17502107107301302205402602008604601101206308803381764637082112565352880322
 M := Matrix(F, 16, 102, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 102 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 64;
-printf "PASS #050 [%o,%o,%o]_9 (claimed eq 64, Tier 2A)\n", 102, 16, dm;
+printf "PASS #050 [%o,%o,%o]_9 (claimed eq 64, Tier 2A) in %o s\n", 102, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #051 [103, 16, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1174,9 +1225,10 @@ s := "10000000000000030547071544323836545146404283428327553144832337482826257513
 M := Matrix(F, 16, 103, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 103 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #051 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 103, 16, dm;
+printf "PASS #051 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 103, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #052 [104, 16, 66]_9 (codetables LB=65, 2026 floor=65, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1198,9 +1250,10 @@ s := "18040408080505020808060500010407322502305787505501751824040348478740824553
 M := Matrix(F, 16, 104, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 104 and Dimension(C) eq 16 and Rank(M) eq 16;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 66;
-printf "PASS #052 [%o,%o,%o]_9 (claimed eq 66, Tier 2A)\n", 104, 16, dm;
+printf "PASS #052 [%o,%o,%o]_9 (claimed eq 66, Tier 2A) in %o s\n", 104, 16, dm, Cputime(t0);
 passed +:= 1;
 
 // #053 [37, 17, 15]_9 (codetables LB=14, 2026 floor=14, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1214,9 +1267,10 @@ s := "10000000000000000158114444114528075030100000000000000054661458244712338037
 M := Matrix(F, 17, 37, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 37 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 15;
-printf "PASS #053 [%o,%o,%o]_9 (claimed eq 15, Tier 2A)\n", 37, 17, dm;
+printf "PASS #053 [%o,%o,%o]_9 (claimed eq 15, Tier 2A) in %o s\n", 37, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #054 [44, 17, 20]_9 (codetables LB=19, 2026 floor=19, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1231,9 +1285,10 @@ s := "10000000000000000572681875788607144356403238010000000000000006076400700532
 M := Matrix(F, 17, 44, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 44 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 20;
-printf "PASS #054 [%o,%o,%o]_9 (claimed eq 20, Tier 2A)\n", 44, 17, dm;
+printf "PASS #054 [%o,%o,%o]_9 (claimed eq 20, Tier 2A) in %o s\n", 44, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #055 [90, 17, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1254,9 +1309,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 17, 90, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 90 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #055 [%o,%o,%o]_9 (claimed eq 54, Tier 2A)\n", 90, 17, dm;
+printf "PASS #055 [%o,%o,%o]_9 (claimed eq 54, Tier 2A) in %o s\n", 90, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #056 [91, 17, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1277,9 +1333,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 17, 91, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 91 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #056 [%o,%o,%o]_9 (claimed eq 54, Tier 2A)\n", 91, 17, dm;
+printf "PASS #056 [%o,%o,%o]_9 (claimed eq 54, Tier 2A) in %o s\n", 91, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #057 [93, 17, 55]_9 (codetables LB=54, 2026 floor=54, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1301,9 +1358,10 @@ s := "24827684325428706154745351463140782524470316743444256150146816768240611410
 M := Matrix(F, 17, 93, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 93 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 55;
-printf "PASS #057 [%o,%o,%o]_9 (claimed eq 55, Tier 2A)\n", 93, 17, dm;
+printf "PASS #057 [%o,%o,%o]_9 (claimed eq 55, Tier 2A) in %o s\n", 93, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #058 [94, 17, 56]_9 (codetables LB=55, 2026 floor=55, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1325,9 +1383,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 17, 94, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 94 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 56;
-printf "PASS #058 [%o,%o,%o]_9 (claimed eq 56, Tier 2A)\n", 94, 17, dm;
+printf "PASS #058 [%o,%o,%o]_9 (claimed eq 56, Tier 2A) in %o s\n", 94, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #059 [95, 17, 57]_9 (codetables LB=56, 2026 floor=56, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1349,9 +1408,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 17, 95, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 95 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 57;
-printf "PASS #059 [%o,%o,%o]_9 (claimed eq 57, Tier 2A)\n", 95, 17, dm;
+printf "PASS #059 [%o,%o,%o]_9 (claimed eq 57, Tier 2A) in %o s\n", 95, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #060 [96, 17, 58]_9 (codetables LB=57, 2026 floor=57, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1373,9 +1433,10 @@ s := "16000505060207040101060103050301035774268018307744170365044334156714718072
 M := Matrix(F, 17, 96, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 96 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 58;
-printf "PASS #060 [%o,%o,%o]_9 (claimed eq 58, Tier 2A)\n", 96, 17, dm;
+printf "PASS #060 [%o,%o,%o]_9 (claimed eq 58, Tier 2A) in %o s\n", 96, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #061 [97, 17, 58]_9 (codetables LB=57, 2026 floor=57, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1397,9 +1458,10 @@ s := "10000000000000000880584830547587580358842850722844416207565162130077546703
 M := Matrix(F, 17, 97, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 97 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 58;
-printf "PASS #061 [%o,%o,%o]_9 (claimed eq 58, Tier 2A)\n", 97, 17, dm;
+printf "PASS #061 [%o,%o,%o]_9 (claimed eq 58, Tier 2A) in %o s\n", 97, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #062 [98, 17, 59]_9 (codetables LB=58, 2026 floor=58, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1421,9 +1483,10 @@ s := "12060303070203020401060401040356230263558563303013712213163363151351702288
 M := Matrix(F, 17, 98, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 98 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 59;
-printf "PASS #062 [%o,%o,%o]_9 (claimed eq 59, Tier 2A)\n", 98, 17, dm;
+printf "PASS #062 [%o,%o,%o]_9 (claimed eq 59, Tier 2A) in %o s\n", 98, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #063 [105, 17, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1446,9 +1509,10 @@ s := "15137084602151825142615855523731757673767743647451406014200005703708608506
 M := Matrix(F, 17, 105, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 105 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #063 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 105, 17, dm;
+printf "PASS #063 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 105, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #064 [106, 17, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1472,9 +1536,10 @@ s := "10000000000000000462421672263526782423726488887014761411362007586776416560
 M := Matrix(F, 17, 106, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 106 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #064 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 106, 17, dm;
+printf "PASS #064 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 106, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #065 [107, 17, 66]_9 (codetables LB=65, 2026 floor=65, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1498,9 +1563,10 @@ s := "10000000000000001082750372104375850331484316156114800150874108044355760524
 M := Matrix(F, 17, 107, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 107 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 66;
-printf "PASS #065 [%o,%o,%o]_9 (claimed eq 66, Tier 2A)\n", 107, 17, dm;
+printf "PASS #065 [%o,%o,%o]_9 (claimed eq 66, Tier 2A) in %o s\n", 107, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #066 [108, 17, 67]_9 (codetables LB=66, 2026 floor=66, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1524,9 +1590,10 @@ s := "11401005700502602607704208606404105600202806701000268251106460101581053733
 M := Matrix(F, 17, 108, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 108 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 67;
-printf "PASS #066 [%o,%o,%o]_9 (claimed eq 67, Tier 2A)\n", 108, 17, dm;
+printf "PASS #066 [%o,%o,%o]_9 (claimed eq 67, Tier 2A) in %o s\n", 108, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #067 [109, 17, 68]_9 (codetables LB=67, 2026 floor=67, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1550,9 +1617,10 @@ s := "10404605101000408302800603101307805701706508701178007158576362480523678623
 M := Matrix(F, 17, 109, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 109 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 68;
-printf "PASS #067 [%o,%o,%o]_9 (claimed eq 68, Tier 2A)\n", 109, 17, dm;
+printf "PASS #067 [%o,%o,%o]_9 (claimed eq 68, Tier 2A) in %o s\n", 109, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #068 [110, 17, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1576,9 +1644,10 @@ s := "14845561144456305424142114478434088201526203255834676774052245116726352160
 M := Matrix(F, 17, 110, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 110 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #068 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 110, 17, dm;
+printf "PASS #068 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 110, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #069 [117, 17, 73]_9 (codetables LB=72, 2026 floor=72, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1603,9 +1672,10 @@ s := "10000000000000000058738414614535612555576323135085716133276820241262725181
 M := Matrix(F, 17, 117, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 117 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 73;
-printf "PASS #069 [%o,%o,%o]_9 (claimed eq 73, Tier 2A)\n", 117, 17, dm;
+printf "PASS #069 [%o,%o,%o]_9 (claimed eq 73, Tier 2A) in %o s\n", 117, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #070 [118, 17, 74]_9 (codetables LB=73, 2026 floor=73, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1630,9 +1700,10 @@ s := "10000000000000000058738414614535612555576323135085716133276820241262725181
 M := Matrix(F, 17, 118, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 118 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 74;
-printf "PASS #070 [%o,%o,%o]_9 (claimed eq 74, Tier 2A)\n", 118, 17, dm;
+printf "PASS #070 [%o,%o,%o]_9 (claimed eq 74, Tier 2A) in %o s\n", 118, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #071 [119, 17, 75]_9 (codetables LB=74, 2026 floor=74, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1657,9 +1728,10 @@ s := "10877120828257061134806421750863335040458300481340257086045131105146430510
 M := Matrix(F, 17, 119, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 119 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 75;
-printf "PASS #071 [%o,%o,%o]_9 (claimed eq 75, Tier 2A)\n", 119, 17, dm;
+printf "PASS #071 [%o,%o,%o]_9 (claimed eq 75, Tier 2A) in %o s\n", 119, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #072 [120, 17, 76]_9 (codetables LB=75, 2026 floor=75, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1684,9 +1756,10 @@ s := "13700643082402770468073007710440018205670761053400110467006806670524225284
 M := Matrix(F, 17, 120, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 120 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 76;
-printf "PASS #072 [%o,%o,%o]_9 (claimed eq 76, Tier 2A)\n", 120, 17, dm;
+printf "PASS #072 [%o,%o,%o]_9 (claimed eq 76, Tier 2A) in %o s\n", 120, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #073 [121, 17, 77]_9 (codetables LB=76, 2026 floor=76, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1712,9 +1785,10 @@ s := "10000000000000000185574306550732527504400873551318842270448512052060172548
 M := Matrix(F, 17, 121, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 121 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 77;
-printf "PASS #073 [%o,%o,%o]_9 (claimed eq 77, Tier 2A)\n", 121, 17, dm;
+printf "PASS #073 [%o,%o,%o]_9 (claimed eq 77, Tier 2A) in %o s\n", 121, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #074 [122, 17, 78]_9 (codetables LB=77, 2026 floor=77, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1740,9 +1814,10 @@ s := "10000000000000000185574306550732527504400873551318842270448512052060172548
 M := Matrix(F, 17, 122, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 122 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 78;
-printf "PASS #074 [%o,%o,%o]_9 (claimed eq 78, Tier 2A)\n", 122, 17, dm;
+printf "PASS #074 [%o,%o,%o]_9 (claimed eq 78, Tier 2A) in %o s\n", 122, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #075 [123, 17, 79]_9 (codetables LB=78, 2026 floor=78, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1768,9 +1843,10 @@ s := "13384124471626335108540745452828141820143126452444848607234527478221588613
 M := Matrix(F, 17, 123, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 123 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 79;
-printf "PASS #075 [%o,%o,%o]_9 (claimed eq 79, Tier 2A)\n", 123, 17, dm;
+printf "PASS #075 [%o,%o,%o]_9 (claimed eq 79, Tier 2A) in %o s\n", 123, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #076 [126, 17, 80]_9 (codetables LB=79, 2026 floor=79, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1796,9 +1872,10 @@ s := "12071630231031065155005020150733181056562001437830406741060140004262850058
 M := Matrix(F, 17, 126, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 126 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 80;
-printf "PASS #076 [%o,%o,%o]_9 (claimed eq 80, Tier 2A)\n", 126, 17, dm;
+printf "PASS #076 [%o,%o,%o]_9 (claimed eq 80, Tier 2A) in %o s\n", 126, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #077 [127, 17, 81]_9 (codetables LB=80, 2026 floor=80, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1824,9 +1901,10 @@ s := "10000000000000000020828060287176484028708570305705660184521348808155126500
 M := Matrix(F, 17, 127, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 127 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 81;
-printf "PASS #077 [%o,%o,%o]_9 (claimed eq 81, Tier 2A)\n", 127, 17, dm;
+printf "PASS #077 [%o,%o,%o]_9 (claimed eq 81, Tier 2A) in %o s\n", 127, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #078 [128, 17, 82]_9 (codetables LB=81, 2026 floor=81, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -1853,9 +1931,10 @@ s := "11060408050402050207020300030705085883232405047165423668152315077778011260
 M := Matrix(F, 17, 128, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 128 and Dimension(C) eq 17 and Rank(M) eq 17;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 82;
-printf "PASS #078 [%o,%o,%o]_9 (claimed eq 82, Tier 2A)\n", 128, 17, dm;
+printf "PASS #078 [%o,%o,%o]_9 (claimed eq 82, Tier 2A) in %o s\n", 128, 17, dm, Cputime(t0);
 passed +:= 1;
 
 // #079 [91, 18, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1877,9 +1956,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 91, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 91 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #079 [%o,%o,%o]_9 (claimed eq 54, Tier 2A)\n", 91, 18, dm;
+printf "PASS #079 [%o,%o,%o]_9 (claimed eq 54, Tier 2A) in %o s\n", 91, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #080 [92, 18, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1901,9 +1981,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 92, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 92 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #080 [%o,%o,%o]_9 (claimed eq 54, Tier 2A)\n", 92, 18, dm;
+printf "PASS #080 [%o,%o,%o]_9 (claimed eq 54, Tier 2A) in %o s\n", 92, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #081 [94, 18, 55]_9 (codetables LB=54, 2026 floor=54, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1926,9 +2007,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 94, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 94 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 55;
-printf "PASS #081 [%o,%o,%o]_9 (claimed eq 55, Tier 2A)\n", 94, 18, dm;
+printf "PASS #081 [%o,%o,%o]_9 (claimed eq 55, Tier 2A) in %o s\n", 94, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #082 [95, 18, 56]_9 (codetables LB=55, 2026 floor=55, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1951,9 +2033,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 95, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 95 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 56;
-printf "PASS #082 [%o,%o,%o]_9 (claimed eq 56, Tier 2A)\n", 95, 18, dm;
+printf "PASS #082 [%o,%o,%o]_9 (claimed eq 56, Tier 2A) in %o s\n", 95, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #083 [96, 18, 57]_9 (codetables LB=56, 2026 floor=56, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -1976,9 +2059,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 96, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 96 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 57;
-printf "PASS #083 [%o,%o,%o]_9 (claimed eq 57, Tier 2A)\n", 96, 18, dm;
+printf "PASS #083 [%o,%o,%o]_9 (claimed eq 57, Tier 2A) in %o s\n", 96, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #084 [99, 18, 58]_9 (codetables LB=57, 2026 floor=57, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2001,9 +2085,10 @@ s := "20482768432542870615474535146314078252447031674344425615014681676824061141
 M := Matrix(F, 18, 99, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 99 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 58;
-printf "PASS #084 [%o,%o,%o]_9 (claimed eq 58, Tier 2A)\n", 99, 18, dm;
+printf "PASS #084 [%o,%o,%o]_9 (claimed eq 58, Tier 2A) in %o s\n", 99, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #085 [100, 18, 59]_9 (codetables LB=58, 2026 floor=58, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2026,9 +2111,10 @@ s := "22632884666812054665141262326731667067133840472743686856420581433803663761
 M := Matrix(F, 18, 100, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 100 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 59;
-printf "PASS #085 [%o,%o,%o]_9 (claimed eq 59, Tier 2A)\n", 100, 18, dm;
+printf "PASS #085 [%o,%o,%o]_9 (claimed eq 59, Tier 2A) in %o s\n", 100, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #086 [101, 18, 60]_9 (codetables LB=59, 2026 floor=59, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2052,9 +2138,10 @@ s := "10000000000000000707771587830667312061654033146508401070008725784763705544
 M := Matrix(F, 18, 101, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 101 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 60;
-printf "PASS #086 [%o,%o,%o]_9 (claimed eq 60, Tier 2A)\n", 101, 18, dm;
+printf "PASS #086 [%o,%o,%o]_9 (claimed eq 60, Tier 2A) in %o s\n", 101, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #087 [102, 18, 61]_9 (codetables LB=60, 2026 floor=60, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2078,9 +2165,10 @@ s := "11003002803106505302607107806508103504205202505601203486306135463684853887
 M := Matrix(F, 18, 102, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 102 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 61;
-printf "PASS #087 [%o,%o,%o]_9 (claimed eq 61, Tier 2A)\n", 102, 18, dm;
+printf "PASS #087 [%o,%o,%o]_9 (claimed eq 61, Tier 2A) in %o s\n", 102, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #088 [103, 18, 62]_9 (codetables LB=61, 2026 floor=61, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2104,9 +2192,10 @@ s := "10000000000000000060184130502018606210445853208511825875821500828232748802
 M := Matrix(F, 18, 103, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 103 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 62;
-printf "PASS #088 [%o,%o,%o]_9 (claimed eq 62, Tier 2A)\n", 103, 18, dm;
+printf "PASS #088 [%o,%o,%o]_9 (claimed eq 62, Tier 2A) in %o s\n", 103, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #089 [104, 18, 63]_9 (codetables LB=62, 2026 floor=62, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2130,9 +2219,10 @@ s := "16010504010708080008010308050402010674246850266062255744784062133384665528
 M := Matrix(F, 18, 104, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 104 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 63;
-printf "PASS #089 [%o,%o,%o]_9 (claimed eq 63, Tier 2A)\n", 104, 18, dm;
+printf "PASS #089 [%o,%o,%o]_9 (claimed eq 63, Tier 2A) in %o s\n", 104, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #090 [105, 18, 63]_9 (codetables LB=62, 2026 floor=62, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2156,9 +2246,10 @@ s := "27203620607314202108706615817020116800423716120626814500801206507704402802
 M := Matrix(F, 18, 105, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 105 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 63;
-printf "PASS #090 [%o,%o,%o]_9 (claimed eq 63, Tier 2A)\n", 105, 18, dm;
+printf "PASS #090 [%o,%o,%o]_9 (claimed eq 63, Tier 2A) in %o s\n", 105, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #091 [106, 18, 64]_9 (codetables LB=63, 2026 floor=63, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2182,9 +2273,10 @@ s := "10000000000000000071085857762826345848107036412643070306486664485325717421
 M := Matrix(F, 18, 106, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 106 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 64;
-printf "PASS #091 [%o,%o,%o]_9 (claimed eq 64, Tier 2A)\n", 106, 18, dm;
+printf "PASS #091 [%o,%o,%o]_9 (claimed eq 64, Tier 2A) in %o s\n", 106, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #092 [107, 18, 65]_9 (codetables LB=64, 2026 floor=64, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2209,9 +2301,10 @@ s := "10000000000000000071085857762826345848107036412643070306486664485325717421
 M := Matrix(F, 18, 107, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 107 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 65;
-printf "PASS #092 [%o,%o,%o]_9 (claimed eq 65, Tier 2A)\n", 107, 18, dm;
+printf "PASS #092 [%o,%o,%o]_9 (claimed eq 65, Tier 2A) in %o s\n", 107, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #093 [108, 18, 66]_9 (codetables LB=65, 2026 floor=65, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2236,9 +2329,10 @@ s := "12206008500003304308406101302808603406402504800004102167655313847426602876
 M := Matrix(F, 18, 108, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 108 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 66;
-printf "PASS #093 [%o,%o,%o]_9 (claimed eq 66, Tier 2A)\n", 108, 18, dm;
+printf "PASS #093 [%o,%o,%o]_9 (claimed eq 66, Tier 2A) in %o s\n", 108, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #094 [113, 18, 69]_9 (codetables LB=68, 2026 floor=68, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2263,9 +2357,10 @@ s := "10000000000000000012814047153773685160164126863502056078788564466764384817
 M := Matrix(F, 18, 113, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 113 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 69;
-printf "PASS #094 [%o,%o,%o]_9 (claimed eq 69, Tier 2A)\n", 113, 18, dm;
+printf "PASS #094 [%o,%o,%o]_9 (claimed eq 69, Tier 2A) in %o s\n", 113, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #095 [114, 18, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2291,9 +2386,10 @@ s := "16001000404606001700800702304200104801008307105401207524406237033552341033
 M := Matrix(F, 18, 114, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 114 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #095 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 114, 18, dm;
+printf "PASS #095 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 114, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #096 [115, 18, 70]_9 (codetables LB=69, 2026 floor=69, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2319,9 +2415,10 @@ s := "10000000000000000012814047153773685160164126863502056078788564466764384817
 M := Matrix(F, 18, 115, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 115 and Dimension(C) eq 18 and Rank(M) eq 18;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 70;
-printf "PASS #096 [%o,%o,%o]_9 (claimed eq 70, Tier 2A)\n", 115, 18, dm;
+printf "PASS #096 [%o,%o,%o]_9 (claimed eq 70, Tier 2A) in %o s\n", 115, 18, dm, Cputime(t0);
 passed +:= 1;
 
 // #097 [96, 19, 55]_9 (codetables LB=54, 2026 floor=54, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2345,9 +2442,10 @@ s := "18602153780876286227287346876525645118680618531553416803424837645838147010
 M := Matrix(F, 19, 96, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 96 and Dimension(C) eq 19 and Rank(M) eq 19;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 55;
-printf "PASS #097 [%o,%o,%o]_9 (claimed eq 55, Tier 2A)\n", 96, 19, dm;
+printf "PASS #097 [%o,%o,%o]_9 (claimed eq 55, Tier 2A) in %o s\n", 96, 19, dm, Cputime(t0);
 passed +:= 1;
 
 // #098 [97, 19, 56]_9 (codetables LB=55, 2026 floor=55, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2371,9 +2469,10 @@ s := "18602153780876286227287346876525645118680618531553416803424837645838147010
 M := Matrix(F, 19, 97, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 97 and Dimension(C) eq 19 and Rank(M) eq 19;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 56;
-printf "PASS #098 [%o,%o,%o]_9 (claimed eq 56, Tier 2A)\n", 97, 19, dm;
+printf "PASS #098 [%o,%o,%o]_9 (claimed eq 56, Tier 2A) in %o s\n", 97, 19, dm, Cputime(t0);
 passed +:= 1;
 
 // #099 [98, 19, 56]_9 (codetables LB=55, 2026 floor=55, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2397,9 +2496,10 @@ s := "18602153780876286227287346876525645118680618531553416803424837645838147010
 M := Matrix(F, 19, 98, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 98 and Dimension(C) eq 19 and Rank(M) eq 19;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 56;
-printf "PASS #099 [%o,%o,%o]_9 (claimed eq 56, Tier 2A)\n", 98, 19, dm;
+printf "PASS #099 [%o,%o,%o]_9 (claimed eq 56, Tier 2A) in %o s\n", 98, 19, dm, Cputime(t0);
 passed +:= 1;
 
 // #100 [99, 19, 57]_9 (codetables LB=56, 2026 floor=56, +1, Tier 2A) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2423,9 +2523,10 @@ s := "18602153780876286227287346876525645118680618531553416803424837645838147010
 M := Matrix(F, 19, 99, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 99 and Dimension(C) eq 19 and Rank(M) eq 19;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 57;
-printf "PASS #100 [%o,%o,%o]_9 (claimed eq 57, Tier 2A)\n", 99, 19, dm;
+printf "PASS #100 [%o,%o,%o]_9 (claimed eq 57, Tier 2A) in %o s\n", 99, 19, dm, Cputime(t0);
 passed +:= 1;
 
 // #101 [97, 20, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2B) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2450,9 +2551,10 @@ s := "13287738555811530536333233258812428835230854412635026042553758152601051000
 M := Matrix(F, 20, 97, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 97 and Dimension(C) eq 20 and Rank(M) eq 20;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #101 [%o,%o,%o]_9 (claimed eq 54, Tier 2B)\n", 97, 20, dm;
+printf "PASS #101 [%o,%o,%o]_9 (claimed eq 54, Tier 2B) in %o s\n", 97, 20, dm, Cputime(t0);
 passed +:= 1;
 
 // #102 [45, 21, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2468,9 +2570,10 @@ s := "10000000000000000000037437033440236005182028801000000000000000000082520537
 M := Matrix(F, 21, 45, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 45 and Dimension(C) eq 21 and Rank(M) eq 21;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #102 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 45, 21, dm;
+printf "PASS #102 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 45, 21, dm, Cputime(t0);
 passed +:= 1;
 
 // #103 [97, 21, 53]_9 (codetables LB=52, 2026 floor=52, +1, Tier 2B) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2495,9 +2598,10 @@ s := "13287738555811530536333233258812428835230854412635026042553758152601051000
 M := Matrix(F, 21, 97, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 97 and Dimension(C) eq 21 and Rank(M) eq 21;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 53;
-printf "PASS #103 [%o,%o,%o]_9 (claimed eq 53, Tier 2B)\n", 97, 21, dm;
+printf "PASS #103 [%o,%o,%o]_9 (claimed eq 53, Tier 2B) in %o s\n", 97, 21, dm, Cputime(t0);
 passed +:= 1;
 
 // #104 [98, 21, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2B) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2523,9 +2627,10 @@ s := "13287738555811530536333233258812428835230854412635026042553758152601051000
 M := Matrix(F, 21, 98, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 98 and Dimension(C) eq 21 and Rank(M) eq 21;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #104 [%o,%o,%o]_9 (claimed eq 54, Tier 2B)\n", 98, 21, dm;
+printf "PASS #104 [%o,%o,%o]_9 (claimed eq 54, Tier 2B) in %o s\n", 98, 21, dm, Cputime(t0);
 passed +:= 1;
 
 // #105 [99, 21, 54]_9 (codetables LB=53, 2026 floor=53, +1, Tier 2B) | 3. Cyclic-Prefix BZ & Construction X/XX Campaigns
@@ -2551,9 +2656,10 @@ s := "13287738555811530536333233258812428835230854412635026042553758152601051000
 M := Matrix(F, 21, 99, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 99 and Dimension(C) eq 21 and Rank(M) eq 21;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 54;
-printf "PASS #105 [%o,%o,%o]_9 (claimed eq 54, Tier 2B)\n", 99, 21, dm;
+printf "PASS #105 [%o,%o,%o]_9 (claimed eq 54, Tier 2B) in %o s\n", 99, 21, dm, Cputime(t0);
 passed +:= 1;
 
 // #106 [40, 22, 13]_9 (codetables LB=12, 2026 floor=12, +1, Tier 2A) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -2569,9 +2675,10 @@ s := "20000000000000000000006212305548752788510200000000000000000000331287745061
 M := Matrix(F, 22, 40, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 40 and Dimension(C) eq 22 and Rank(M) eq 22;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 13;
-printf "PASS #106 [%o,%o,%o]_9 (claimed eq 13, Tier 2A)\n", 40, 22, dm;
+printf "PASS #106 [%o,%o,%o]_9 (claimed eq 13, Tier 2A) in %o s\n", 40, 22, dm, Cputime(t0);
 passed +:= 1;
 
 // #107 [46, 22, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2588,9 +2695,10 @@ s := "10000000000000000000001243743072643132105264760100000000000000000000738730
 M := Matrix(F, 22, 46, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 46 and Dimension(C) eq 22 and Rank(M) eq 22;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #107 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 46, 22, dm;
+printf "PASS #107 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 46, 22, dm, Cputime(t0);
 passed +:= 1;
 
 // #108 [49, 23, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2608,9 +2716,10 @@ s := "10000000000000000000000154763775635006467138685270100000000000000000000035
 M := Matrix(F, 23, 49, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 49 and Dimension(C) eq 23 and Rank(M) eq 23;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #108 [%o,%o,%o]_9 (claimed eq 18, Tier 2A)\n", 49, 23, dm;
+printf "PASS #108 [%o,%o,%o]_9 (claimed eq 18, Tier 2A) in %o s\n", 49, 23, dm, Cputime(t0);
 passed +:= 1;
 
 // #109 [49, 24, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2628,9 +2737,10 @@ s := "10000000000000000000000035878058643182524103177630100000000000000000000006
 M := Matrix(F, 24, 49, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 49 and Dimension(C) eq 24 and Rank(M) eq 24;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #109 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 49, 24, dm;
+printf "PASS #109 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 49, 24, dm, Cputime(t0);
 passed +:= 1;
 
 // #110 [50, 24, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2648,9 +2758,10 @@ s := "10000000000000000000000025171345078737154586180381010000000000000000000000
 M := Matrix(F, 24, 50, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 50 and Dimension(C) eq 24 and Rank(M) eq 24;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #110 [%o,%o,%o]_9 (claimed eq 18, Tier 2A)\n", 50, 24, dm;
+printf "PASS #110 [%o,%o,%o]_9 (claimed eq 18, Tier 2A) in %o s\n", 50, 24, dm, Cputime(t0);
 passed +:= 1;
 
 // #111 [50, 25, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2669,9 +2780,10 @@ s := "10000000000000000000000004544645422667633538101855010000000000000000000000
 M := Matrix(F, 25, 50, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 50 and Dimension(C) eq 25 and Rank(M) eq 25;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #111 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 50, 25, dm;
+printf "PASS #111 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 50, 25, dm, Cputime(t0);
 passed +:= 1;
 
 // #112 [50, 26, 16]_9 (codetables LB=15, 2026 floor=15, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2690,9 +2802,10 @@ s := "10000000000000000000000000804707016821512754005212010000000000000000000000
 M := Matrix(F, 26, 50, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 50 and Dimension(C) eq 26 and Rank(M) eq 26;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 16;
-printf "PASS #112 [%o,%o,%o]_9 (claimed eq 16, Tier 2A)\n", 50, 26, dm;
+printf "PASS #112 [%o,%o,%o]_9 (claimed eq 16, Tier 2A) in %o s\n", 50, 26, dm, Cputime(t0);
 passed +:= 1;
 
 // #113 [51, 26, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2712,9 +2825,10 @@ s := "10000000000000000000000000352850544217018141521315801000000000000000000000
 M := Matrix(F, 26, 51, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 51 and Dimension(C) eq 26 and Rank(M) eq 26;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #113 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 51, 26, dm;
+printf "PASS #113 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 51, 26, dm, Cputime(t0);
 passed +:= 1;
 
 // #114 [60, 26, 23]_9 (codetables LB=22, 2026 floor=22, +1, Tier 2B) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -2735,9 +2849,10 @@ s := "20000000000000000000000000130127473707134124717145657780303602000000000000
 M := Matrix(F, 26, 60, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 60 and Dimension(C) eq 26 and Rank(M) eq 26;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 23;
-printf "PASS #114 [%o,%o,%o]_9 (claimed eq 23, Tier 2B)\n", 60, 26, dm;
+printf "PASS #114 [%o,%o,%o]_9 (claimed eq 23, Tier 2B) in %o s\n", 60, 26, dm, Cputime(t0);
 passed +:= 1;
 
 // #115 [50, 27, 15]_9 (codetables LB=14, 2026 floor=14, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2757,9 +2872,10 @@ s := "10000000000000000000000000084247137425156562505644010000000000000000000000
 M := Matrix(F, 27, 50, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 50 and Dimension(C) eq 27 and Rank(M) eq 27;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 15;
-printf "PASS #115 [%o,%o,%o]_9 (claimed eq 15, Tier 2A)\n", 50, 27, dm;
+printf "PASS #115 [%o,%o,%o]_9 (claimed eq 15, Tier 2A) in %o s\n", 50, 27, dm, Cputime(t0);
 passed +:= 1;
 
 // #116 [51, 27, 16]_9 (codetables LB=15, 2026 floor=15, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2779,9 +2895,10 @@ s := "10000000000000000000000000084247137425156562505644701000000000000000000000
 M := Matrix(F, 27, 51, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 51 and Dimension(C) eq 27 and Rank(M) eq 27;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 16;
-printf "PASS #116 [%o,%o,%o]_9 (claimed eq 16, Tier 2A)\n", 51, 27, dm;
+printf "PASS #116 [%o,%o,%o]_9 (claimed eq 16, Tier 2A) in %o s\n", 51, 27, dm, Cputime(t0);
 passed +:= 1;
 
 // #117 [52, 27, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2801,9 +2918,10 @@ s := "10000000000000000000000000084247137425156562505644770100000000000000000000
 M := Matrix(F, 27, 52, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 52 and Dimension(C) eq 27 and Rank(M) eq 27;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #117 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 52, 27, dm;
+printf "PASS #117 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 52, 27, dm, Cputime(t0);
 passed +:= 1;
 
 // #118 [57, 27, 20]_9 (codetables LB=19, 2026 floor=19, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2824,9 +2942,10 @@ s := "10000000000000000000000000050042587860277607663065401155001000000000000000
 M := Matrix(F, 27, 57, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 57 and Dimension(C) eq 27 and Rank(M) eq 27;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 20;
-printf "PASS #118 [%o,%o,%o]_9 (claimed eq 20, Tier 2B)\n", 57, 27, dm;
+printf "PASS #118 [%o,%o,%o]_9 (claimed eq 20, Tier 2B) in %o s\n", 57, 27, dm, Cputime(t0);
 passed +:= 1;
 
 // #119 [49, 28, 14]_9 (codetables LB=13, 2026 floor=13, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2846,9 +2965,10 @@ s := "10000000000000000000000000003213803215232426128010100000000000000000000000
 M := Matrix(F, 28, 49, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 49 and Dimension(C) eq 28 and Rank(M) eq 28;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 14;
-printf "PASS #119 [%o,%o,%o]_9 (claimed eq 14, Tier 2A)\n", 49, 28, dm;
+printf "PASS #119 [%o,%o,%o]_9 (claimed eq 14, Tier 2A) in %o s\n", 49, 28, dm, Cputime(t0);
 passed +:= 1;
 
 // #120 [51, 28, 15]_9 (codetables LB=14, 2026 floor=14, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2868,9 +2988,10 @@ s := "10000000000000000000000000002223365858201462830676601000000000000000000000
 M := Matrix(F, 28, 51, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 51 and Dimension(C) eq 28 and Rank(M) eq 28;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 15;
-printf "PASS #120 [%o,%o,%o]_9 (claimed eq 15, Tier 2A)\n", 51, 28, dm;
+printf "PASS #120 [%o,%o,%o]_9 (claimed eq 15, Tier 2A) in %o s\n", 51, 28, dm, Cputime(t0);
 passed +:= 1;
 
 // #121 [55, 28, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2891,9 +3012,10 @@ s := "10000000000000000000000000004585561451463610742180780560100000000000000000
 M := Matrix(F, 28, 55, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 55 and Dimension(C) eq 28 and Rank(M) eq 28;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #121 [%o,%o,%o]_9 (claimed eq 18, Tier 2A)\n", 55, 28, dm;
+printf "PASS #121 [%o,%o,%o]_9 (claimed eq 18, Tier 2A) in %o s\n", 55, 28, dm, Cputime(t0);
 passed +:= 1;
 
 // #122 [57, 28, 19]_9 (codetables LB=18, 2026 floor=18, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2915,9 +3037,10 @@ s := "10000000000000000000000000003315666801740174120470805460201000000000000000
 M := Matrix(F, 28, 57, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 57 and Dimension(C) eq 28 and Rank(M) eq 28;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 19;
-printf "PASS #122 [%o,%o,%o]_9 (claimed eq 19, Tier 2B)\n", 57, 28, dm;
+printf "PASS #122 [%o,%o,%o]_9 (claimed eq 19, Tier 2B) in %o s\n", 57, 28, dm, Cputime(t0);
 passed +:= 1;
 
 // #123 [58, 28, 20]_9 (codetables LB=19, 2026 floor=19, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2939,9 +3062,10 @@ s := "10000000000000000000000000002514167034336564421256351050250100000000000000
 M := Matrix(F, 28, 58, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 58 and Dimension(C) eq 28 and Rank(M) eq 28;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 20;
-printf "PASS #123 [%o,%o,%o]_9 (claimed eq 20, Tier 2B)\n", 58, 28, dm;
+printf "PASS #123 [%o,%o,%o]_9 (claimed eq 20, Tier 2B) in %o s\n", 58, 28, dm, Cputime(t0);
 passed +:= 1;
 
 // #124 [50, 29, 14]_9 (codetables LB=13, 2026 floor=13, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2962,9 +3086,10 @@ s := "10000000000000000000000000000280128235143382505885010000000000000000000000
 M := Matrix(F, 29, 50, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 50 and Dimension(C) eq 29 and Rank(M) eq 29;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 14;
-printf "PASS #124 [%o,%o,%o]_9 (claimed eq 14, Tier 2A)\n", 50, 29, dm;
+printf "PASS #124 [%o,%o,%o]_9 (claimed eq 14, Tier 2A) in %o s\n", 50, 29, dm, Cputime(t0);
 passed +:= 1;
 
 // #125 [52, 29, 15]_9 (codetables LB=14, 2026 floor=14, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -2985,9 +3110,10 @@ s := "10000000000000000000000000000865484411718584748122780100000000000000000000
 M := Matrix(F, 29, 52, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 52 and Dimension(C) eq 29 and Rank(M) eq 29;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 15;
-printf "PASS #125 [%o,%o,%o]_9 (claimed eq 15, Tier 2A)\n", 52, 29, dm;
+printf "PASS #125 [%o,%o,%o]_9 (claimed eq 15, Tier 2A) in %o s\n", 52, 29, dm, Cputime(t0);
 passed +:= 1;
 
 // #126 [55, 29, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3009,9 +3135,10 @@ s := "10000000000000000000000000000358475628187607140565265280100000000000000000
 M := Matrix(F, 29, 55, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 55 and Dimension(C) eq 29 and Rank(M) eq 29;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #126 [%o,%o,%o]_9 (claimed eq 17, Tier 2A)\n", 55, 29, dm;
+printf "PASS #126 [%o,%o,%o]_9 (claimed eq 17, Tier 2A) in %o s\n", 55, 29, dm, Cputime(t0);
 passed +:= 1;
 
 // #127 [56, 29, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3033,9 +3160,10 @@ s := "10000000000000000000000000000358475628187607140565265287010000000000000000
 M := Matrix(F, 29, 56, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 56 and Dimension(C) eq 29 and Rank(M) eq 29;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #127 [%o,%o,%o]_9 (claimed eq 18, Tier 2A)\n", 56, 29, dm;
+printf "PASS #127 [%o,%o,%o]_9 (claimed eq 18, Tier 2A) in %o s\n", 56, 29, dm, Cputime(t0);
 passed +:= 1;
 
 // #128 [58, 29, 19]_9 (codetables LB=18, 2026 floor=18, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3058,9 +3186,10 @@ s := "10000000000000000000000000000825041652518326254626800187170100000000000000
 M := Matrix(F, 29, 58, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 58 and Dimension(C) eq 29 and Rank(M) eq 29;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 19;
-printf "PASS #128 [%o,%o,%o]_9 (claimed eq 19, Tier 2B)\n", 58, 29, dm;
+printf "PASS #128 [%o,%o,%o]_9 (claimed eq 19, Tier 2B) in %o s\n", 58, 29, dm, Cputime(t0);
 passed +:= 1;
 
 // #129 [51, 30, 14]_9 (codetables LB=13, 2026 floor=13, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3081,9 +3210,10 @@ s := "10000000000000000000000000000084275731116850158636801000000000000000000000
 M := Matrix(F, 30, 51, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 51 and Dimension(C) eq 30 and Rank(M) eq 30;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 14;
-printf "PASS #129 [%o,%o,%o]_9 (claimed eq 14, Tier 2A)\n", 51, 30, dm;
+printf "PASS #129 [%o,%o,%o]_9 (claimed eq 14, Tier 2A) in %o s\n", 51, 30, dm, Cputime(t0);
 passed +:= 1;
 
 // #130 [56, 30, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2B) | 1b. Ore-Ring Skew-Negacyclic Codes (F_q[x;theta]/(x^m+1))
@@ -3105,9 +3235,10 @@ s := "20000000000000000000000000000065028214224840478171035686020000000000000000
 M := Matrix(F, 30, 56, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 56 and Dimension(C) eq 30 and Rank(M) eq 30;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #130 [%o,%o,%o]_9 (claimed eq 17, Tier 2B)\n", 56, 30, dm;
+printf "PASS #130 [%o,%o,%o]_9 (claimed eq 17, Tier 2B) in %o s\n", 56, 30, dm, Cputime(t0);
 passed +:= 1;
 
 // #131 [59, 30, 19]_9 (codetables LB=18, 2026 floor=18, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3130,9 +3261,10 @@ s := "10000000000000000000000000000017330587516147563250137726846010000000000000
 M := Matrix(F, 30, 59, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 59 and Dimension(C) eq 30 and Rank(M) eq 30;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 19;
-printf "PASS #131 [%o,%o,%o]_9 (claimed eq 19, Tier 2B)\n", 59, 30, dm;
+printf "PASS #131 [%o,%o,%o]_9 (claimed eq 19, Tier 2B) in %o s\n", 59, 30, dm, Cputime(t0);
 passed +:= 1;
 
 // #132 [52, 31, 14]_9 (codetables LB=13, 2026 floor=13, +1, Tier 2A) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3154,9 +3286,10 @@ s := "10000000000000000000000000000004024151010573541374620100000000000000000000
 M := Matrix(F, 31, 52, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 52 and Dimension(C) eq 31 and Rank(M) eq 31;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 14;
-printf "PASS #132 [%o,%o,%o]_9 (claimed eq 14, Tier 2A)\n", 52, 31, dm;
+printf "PASS #132 [%o,%o,%o]_9 (claimed eq 14, Tier 2A) in %o s\n", 52, 31, dm, Cputime(t0);
 passed +:= 1;
 
 // #133 [58, 31, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3179,9 +3312,10 @@ s := "10000000000000000000000000000006627463784424173033230835760100000000000000
 M := Matrix(F, 31, 58, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 58 and Dimension(C) eq 31 and Rank(M) eq 31;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #133 [%o,%o,%o]_9 (claimed eq 17, Tier 2B)\n", 58, 31, dm;
+printf "PASS #133 [%o,%o,%o]_9 (claimed eq 17, Tier 2B) in %o s\n", 58, 31, dm, Cputime(t0);
 passed +:= 1;
 
 // #134 [59, 31, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3205,9 +3339,10 @@ s := "10000000000000000000000000000006627463784424173033230835768010000000000000
 M := Matrix(F, 31, 59, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 59 and Dimension(C) eq 31 and Rank(M) eq 31;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #134 [%o,%o,%o]_9 (claimed eq 18, Tier 2B)\n", 59, 31, dm;
+printf "PASS #134 [%o,%o,%o]_9 (claimed eq 18, Tier 2B) in %o s\n", 59, 31, dm, Cputime(t0);
 passed +:= 1;
 
 // #135 [60, 31, 19]_9 (codetables LB=18, 2026 floor=18, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3231,9 +3366,10 @@ s := "10000000000000000000000000000006627463784424173033230835768601000000000000
 M := Matrix(F, 31, 60, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 60 and Dimension(C) eq 31 and Rank(M) eq 31;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 19;
-printf "PASS #135 [%o,%o,%o]_9 (claimed eq 19, Tier 2B)\n", 60, 31, dm;
+printf "PASS #135 [%o,%o,%o]_9 (claimed eq 19, Tier 2B) in %o s\n", 60, 31, dm, Cputime(t0);
 passed +:= 1;
 
 // #136 [59, 32, 17]_9 (codetables LB=16, 2026 floor=16, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3257,9 +3393,10 @@ s := "10000000000000000000000000000000358043007238382673146587831010000000000000
 M := Matrix(F, 32, 59, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 59 and Dimension(C) eq 32 and Rank(M) eq 32;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 17;
-printf "PASS #136 [%o,%o,%o]_9 (claimed eq 17, Tier 2B)\n", 59, 32, dm;
+printf "PASS #136 [%o,%o,%o]_9 (claimed eq 17, Tier 2B) in %o s\n", 59, 32, dm, Cputime(t0);
 passed +:= 1;
 
 // #137 [60, 32, 18]_9 (codetables LB=17, 2026 floor=17, +1, Tier 2B) | 1a. Ore-Ring Skew-Quasi-Cyclic Codes (F_q[x;theta]/(x^m-1))
@@ -3283,9 +3420,10 @@ s := "10000000000000000000000000000000358043007238382673146587831801000000000000
 M := Matrix(F, 32, 60, [dec[StringToCode(s[j]) - 47] : j in [1..#s]]);
 C := LinearCode(M);
 assert Length(C) eq 60 and Dimension(C) eq 32 and Rank(M) eq 32;
+t0 := Cputime();
 dm := MinimumWeight(C);
 assert dm eq 18;
-printf "PASS #137 [%o,%o,%o]_9 (claimed eq 18, Tier 2B)\n", 60, 32, dm;
+printf "PASS #137 [%o,%o,%o]_9 (claimed eq 18, Tier 2B) in %o s\n", 60, 32, dm, Cputime(t0);
 passed +:= 1;
 
 printf "ALL %o / 137 TIER-2 GF(9) CODES PASSED!\n", passed;

@@ -135,11 +135,11 @@
       "000000000001061751520621037066263176776467350413345464755417273056004604515223500566036006552367347",
       "000000000000165576604275547256502015641440360066206065260770372007333567766046225456547333111202623"
     ],
-    "tier": "Tier 2 \u2014 checked only with our own programs (not run in Magma)",
-    "subtier": "Tier 2A (two of our own programs; not run in Magma)",
+    "tier": "Tier 2 \u2014 checked with our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08 (see magma_run)",
+    "subtier": "Tier 2A (two of our own programs; MinimumWeight also run in Magma, see magma_run)",
     "two_program_confirmed": true,
     "distance_exact": true,
-    "cert_label": "two of our own programs; not run in Magma",
+    "cert_label": "two of our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08",
     "checked_by": "skew_verify2 + skew_gpu_prover",
     "attaining_word": "140230050057301266012000033250276252105307041045210070040003206120034013071330062350344366316370070",
     "basis": {
@@ -147,6 +147,14 @@
       "step": 1,
       "frobenius_power": 1,
       "wrap": 1
+    },
+    "magma_run": {
+      "date": "2026-12-08",
+      "magma_version": "2.30-1",
+      "service": "calculator.magma-maths.org (300 s limit)",
+      "minimum_weight": 65,
+      "seconds": 167.9,
+      "number_of_words_run": false
     }
   },
   {
@@ -230,11 +238,11 @@
       "10000000000002455644073655763545030254727701400443040453406601630061115466440743357545761112223034311",
       "01000000000001610404667650106251745135022535360242526213763125265037446551046612121451107440550547201"
     ],
-    "tier": "Tier 2 \u2014 checked only with our own programs (not run in Magma)",
-    "subtier": "Tier 2A (two of our own programs; not run in Magma)",
+    "tier": "Tier 2 \u2014 checked with our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08 (see magma_run)",
+    "subtier": "Tier 2A (two of our own programs; MinimumWeight also run in Magma, see magma_run)",
     "two_program_confirmed": true,
     "distance_exact": true,
-    "cert_label": "two of our own programs; not run in Magma",
+    "cert_label": "two of our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08",
     "attaining_word": "00040137024014342050420003517702200001631124701032000070544435025300041706100715370050450547122727170",
     "checked_by": "S99_13_x0: skew_verify2 + skew_gpu_prover; S99_11_x0: stair8 + skew_verify2",
     "basis": {
@@ -252,6 +260,14 @@
         1,
         1
       ]
+    },
+    "magma_run": {
+      "date": "2026-12-08",
+      "magma_version": "2.30-1",
+      "service": "calculator.magma-maths.org (300 s limit)",
+      "minimum_weight": 66,
+      "seconds": 144.9,
+      "number_of_words_run": false
     }
   },
   {
@@ -390,11 +406,11 @@
       "076062060033017007057022053060055160041660531433237511324247641415461665623704333750505530356604322114676471",
       "067011035077066031052007047016032023165146342235202057762662647002613434471474530205777434106470436316404434"
     ],
-    "tier": "Tier 2 \u2014 checked only with our own programs (not run in Magma)",
-    "subtier": "Tier 2A (two of our own programs; not run in Magma)",
+    "tier": "Tier 2 \u2014 checked with our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08 (see magma_run)",
+    "subtier": "Tier 2A (two of our own programs; MinimumWeight also run in Magma, see magma_run)",
     "two_program_confirmed": true,
     "distance_exact": true,
-    "cert_label": "two of our own programs; not run in Magma",
+    "cert_label": "two of our own programs; MinimumWeight also run in Magma V2.30-1 on 2026-12-08",
     "attaining_word": "117205651027020547615007022760421715402233510000121040402100036100765157000020241026012151060064700103322400",
     "checked_by": "stair8q + skew_verify2q",
     "basis": {
@@ -402,6 +418,14 @@
       "step": 3,
       "frobenius_power": 1,
       "wrap": 1
+    },
+    "magma_run": {
+      "date": "2026-12-08",
+      "magma_version": "2.30-1",
+      "service": "calculator.magma-maths.org (300 s limit)",
+      "minimum_weight": 72,
+      "seconds": 205.2,
+      "number_of_words_run": false
     }
   },
   {

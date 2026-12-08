@@ -5,7 +5,7 @@
 
 **Read this first.**
 
-- Nothing in this folder has been run through Magma's `MinimumWeight`. These records are kept apart from [`../tier1_magma_verified/`](../tier1_magma_verified/README.md) (`338` codes that have) for that reason.
+- Three of the 914 records have been run through Magma's `MinimumWeight` (see [Magma scripts](#magma-scripts-for-a-licensed-installation)); the other 911 have not. These records are kept apart from [`../tier1_magma_verified/`](../tier1_magma_verified/README.md) (`338` codes that have) for that reason.
 - The distances here are lower bounds, `d >=` the stated value, from programs written for this project. Those programs have not been reviewed by anyone outside it.
 - Every record states how its matrix is built (`basis`), and [`check_basis.py`](../../verifiers/label_audit/check_basis.py) tests all 914 stored matrices against that. That check is about the matrices, not about the bounds.
 
@@ -13,7 +13,7 @@
 
 ## Why these codes were not checked in Magma
 
-All Magma runs in this project used the public University of Sydney **Magma V2.30-1** online calculator, which stops a job after **120 seconds** of CPU time. We do not have a Magma licence.
+The Magma runs behind Tier 1 used the public University of Sydney **Magma V2.30-1** online calculator, which stops a job after **120 seconds** of CPU time. We do not have a Magma licence.
 
 | Field | Where the online calculator finished `MinimumWeight` on our codes | Tier-2 `k` range | Codewords up to scalars, `(q^k - 1)/(q - 1)` |
 | :--- | :--- | :---: | :--- |
@@ -64,14 +64,30 @@ The proof runs behind these records were made during the search and take about 1
 
 ## Magma scripts for a licensed installation
 
-`magma_scripts/` holds standalone scripts with the same encoding and field polynomials as Tier 1, sorted by `(k, n)` so the smallest cases run first:
+`magma_scripts/` holds standalone scripts with the same encoding and field polynomials as Tier 1.
 
-- `magma_scripts/verify_tier2_gf8.m` (`777` codes, `GF(8)`, `k = 13..59`)
-- `magma_scripts/verify_tier2_gf9.m` (`137` codes, `GF(9)`, `k = 12..32`)
+| Script | Records | Order |
+| :--- | :--- | :--- |
+| `verify_tier2_gf8_parents.m` | the `292` parent codes over `GF(8)` | dimension, then length |
+| `verify_tier2_gf9_parents.m` | the `74` parent codes over `GF(9)` | dimension, then length |
+| `verify_tier2_gf8.m` | all `777` codes over `GF(8)`, `k = 13..59` | as in the record file |
+| `verify_tier2_gf9.m` | all `137` codes over `GF(9)`, `k = 12..32` | as in the record file |
+
+**Start with the parents scripts.** A parent is a record whose stated distance rests directly on a run of our programs (`basis` is `symmetric` or `construction_x`). The other `548` records follow from a parent, or in three cases from a Tier-1 record, by shortening, puncturing, padding or taking a subcode, so they need no run of their own. Each block prints its running time, the script stops at the first failed assertion, and any block can be run alone after the lines that define the field.
 
 ```bash
-magma magma_scripts/verify_tier2_gf9.m
-magma magma_scripts/verify_tier2_gf8.m
+magma magma_scripts/verify_tier2_gf8_parents.m
+magma magma_scripts/verify_tier2_gf9_parents.m
 ```
 
-We have no licence, so we have not run these scripts, and the larger dimensions may be out of reach for Magma as well. Any record a Magma run confirms belongs in Tier 1.
+We have no licence, so we have not run these scripts as a whole, and the larger dimensions may be out of reach for Magma as well.
+
+**What we did run (December 8, 2026).** A second public calculator, `calculator.magma-maths.org`, allows 300 seconds per job. On it the three parents of dimension 13 over `GF(8)` finished, and Magma V2.30-1 returned the stated distance each time:
+
+| Code | Magma `MinimumWeight` | Seconds |
+| :--- | :---: | :---: |
+| `[99, 13, 65]_8` | `65` | `167.9` |
+| `[101, 13, 66]_8` | `66` | `144.9` |
+| `[108, 13, 72]_8` | `72` | `205.2` |
+
+The smallest `GF(9)` parent, `[100, 12, 68]_9`, did not finish in 300 seconds. No other Tier-2 record was tried. The three records carry a `magma_run` entry and the details are in [`magma_runs_2026-12-08.json`](magma_runs_2026-12-08.json). `NumberOfWords` was not run for them, so they are still listed here and not in Tier 1.

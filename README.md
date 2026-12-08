@@ -22,7 +22,7 @@ Generator matrices for **`1,252`** `(q, n, k)` cells where the stated minimum di
 Please read these before citing a number from this repository.
 
 1. **No new theorem and no construction claimed as new.** The searches apply constructions from the literature. The theorem that makes the Tier-2 distance proofs possible is Scott Duplichan's staircase theorem for cyclic codes (2026). Details and references are in [`docs/PRIOR_ART_AND_CREDITS.md`](docs/PRIOR_ART_AND_CREDITS.md).
-2. **Only 338 of the 1,252 have been checked by an established tool.** The other 914 rest on programs written for this project that nobody outside it has reviewed. The online Magma calculator stops after 120 seconds and we have no Magma licence, which is why those 914 were not run through it.
+2. **Only 338 of the 1,252 have been checked by an established tool.** The other 914 rest on programs written for this project that nobody outside it has reviewed. The online Magma calculator stops after 120 seconds and we have no Magma licence, which is why those 914 were not run through it. The one exception: three of the smallest Tier-2 codes over GF(8) finished on a second public calculator with a 300-second limit, and Magma returned the stated distance ([details](submissions/tier2_custom_verified/README.md#magma-scripts-for-a-licensed-installation)).
 3. **Tier 2 rests on symmetric parent codes.** Our provers only handle codes with a rotation symmetry. Of the 914 Tier-2 records, 205 are such a code, 161 are a Construction X of two of them, 493 are one of these shortened, punctured or padded, and 55 follow from another record by a standard rule. Each record states which in its `basis` field, and [`verifiers/label_audit/check_basis.py`](verifiers/label_audit/check_basis.py) tests every stored matrix against that statement.
 4. **A cell is not a new code.** `codetables.de` derives shortened and punctured neighbours from a parent by itself, so the number of separate new codes is well below 1,252. In Tier 2 it is at most the 366 parents.
 5. **"Above the table" means above our snapshot.** The table changes. Four Tier-2 records are marked "NOT A FIRST" because Brouwer's 2007 table already listed their distance. We did not make that comparison for every cell.
@@ -75,9 +75,10 @@ python verifiers/verify_submissions.py
 magma submissions/tier1_magma_verified/magma_scripts/verify_tier1_gf8.m
 cd submissions/tier1_magma_verified/magma_scripts && magma verify_all_tier1.m
 
-# 3. Tier 2 in Magma, on a licensed installation. We have not been able to run these.
-magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf9.m
-magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf8.m
+# 3. Tier 2 in Magma, on a licensed installation: the 366 parent codes, smallest dimension first.
+#    We have run only three of these blocks ourselves.
+magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf8_parents.m
+magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf9_parents.m
 
 # 4. Every Tier-2 matrix against its own description (needs NumPy). Computes no distance.
 python verifiers/label_audit/check_basis.py .
