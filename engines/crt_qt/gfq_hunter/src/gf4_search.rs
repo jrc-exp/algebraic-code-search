@@ -841,7 +841,7 @@ pub fn run_gf4_campaign_lam(
     let map = records.lock().unwrap();
     export_records4(out_json, &map);
     println!(
-        "\n=== {} CAMPAIGN FINISHED in {:.1}s: {} VERIFIED NEW WORLD RECORDS OVER GF(4)!! ===",
+        "\n=== {} CAMPAIGN FINISHED in {:.1}s: {} cells above the table snapshot over GF(4) ===",
         tag,
         t0.elapsed().as_secs_f64(),
         map.len()

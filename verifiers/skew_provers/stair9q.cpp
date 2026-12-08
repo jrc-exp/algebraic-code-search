@@ -1,3 +1,8 @@
+// Credit: the staircase bound used in this file (some rotation of a word of weight <= F has at most
+// floor(F*L/n) nonzeros in every prefix of length L) is due to Scott Duplichan: "An Exact
+// Minimum-Distance Algorithm for Binary Cyclic Codes" (2026) and "cyclicSearch: Theory of Operation",
+// Theorem 2.2 (Zenodo 10.5281/zenodo.24792742).  This file applies it over a larger field and, where
+// stated, to skew-cyclic codes.  See docs/PRIOR_ART_AND_CREDITS.md.
 // stair9q.cpp -- exhaustive lower-bound proof for a code over GF(9) whose SUPPORTS are closed under
 // cyclic rotation by l places (l = the index; l = 1: skew-cyclic codes; l > 1: one-generator skew
 // quasi-cyclic codes written with their l blocks interleaved, position l*i + b = coefficient i of block b).
@@ -5,7 +10,7 @@
 //
 // Claim tested: no nonzero word of weight <= F.
 // Hypothesis, CHECKED first: rank k, and for every row r the word  s_j = frob(r_{j-l})  (frob: a -> a^3,
-// or the identity with twist=0) lies in the row space.  frob fixes only 0, so the support of s is the
+// or the identity with twist=0) lies in the row space.  frob maps only 0 to 0, so the support of s is the
 // support of r rotated by l places: supports of codewords are closed under rotation by l.
 // Cycle lemma on the n/l groups of l consecutive positions: a word of weight <= F has such a rotation in
 // which every prefix made of j whole groups holds at most floor(F*l*j/n) nonzeros.  A prefix of any

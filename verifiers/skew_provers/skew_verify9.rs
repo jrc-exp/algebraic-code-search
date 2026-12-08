@@ -1,3 +1,8 @@
+// Credit: the staircase bound used in this file (some rotation of a word of weight <= F has at most
+// floor(F*L/n) nonzeros in every prefix of length L) is due to Scott Duplichan: "An Exact
+// Minimum-Distance Algorithm for Binary Cyclic Codes" (2026) and "cyclicSearch: Theory of Operation",
+// Theorem 2.2 (Zenodo 10.5281/zenodo.24792742).  This file applies it over a larger field and, where
+// stated, to skew-cyclic codes.  See docs/PRIOR_ART_AND_CREDITS.md.
 // skew_verify9.rs -- GF(9) version of skew_verify2.rs: checker for the statement
 //     "this GF(9) code has no nonzero word of weight <= F".
 // Same search as skew_verify2.rs; only the arithmetic differs (characteristic 3: a vector is two byte
@@ -14,7 +19,7 @@
 //
 // Hypothesis (checked first, the proof is void without it): the row space has dimension k and is
 // closed under  tau(c)_i = phi(c_{i+1 mod n}),  phi = inverse Frobenius x -> x^3  (twist=1) or
-// phi = identity (twist=0, plain cyclic).  phi fixes only 0, so tau rotates supports by one place;
+// phi = identity (twist=0, plain cyclic).  phi maps only 0 to 0, so tau rotates supports by one place;
 // hence every rotation of the support of a codeword is the support of a codeword of the same weight.
 //
 // Search: positions n-1, n-2, ... are decided one at a time.  "zero" passes to the subcode vanishing

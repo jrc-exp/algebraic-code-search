@@ -1998,7 +1998,7 @@ pub fn run_gf5_campaign(tables: &GenericTables, out_json: &str) {
     let map = records.lock().unwrap();
     export_records5(out_json, &map);
     println!(
-        "\n=== GF(5) CAMPAIGN FINISHED in {:.1}s: {} VERIFIED NEW WORLD RECORDS OVER GF(5)!! ===",
+        "\n=== GF(5) CAMPAIGN FINISHED in {:.1}s: {} cells above the table snapshot over GF(5) ===",
         t0.elapsed().as_secs_f64(),
         map.len()
     );

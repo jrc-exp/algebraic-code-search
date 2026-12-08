@@ -69,7 +69,7 @@ fn verify_paper_codes() {
 fn print_summary(records: &HashMap<(usize, usize), VerifiedCode>, elapsed: f64) {
     println!("\n============================================================");
     println!(
-        "GRAND TOTAL: {} NEW WORLD RECORD CELLS (beating BOTH codetables.de AND arXiv:2609.37056) in {:.1}s!",
+        "GRAND TOTAL: {} cells above BOTH the codetables.de snapshot AND arXiv:2609.37056 in {:.1}s",
         records.len(),
         elapsed
     );

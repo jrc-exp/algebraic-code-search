@@ -1,97 +1,119 @@
-# Linear Code Records Across All 7 Finite Fields (`GF(2)`–`GF(9)`)
+# Linear Code Records Over `GF(2)`–`GF(9)`
 
 **Author:** Joseph Ryan Crawford, Independent Researcher (`joseph.r.crawford@gmail.com`)  
-**Hardware:** Single desktop workstation (AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 5070 Ti)  
-**Release:** `v2.0.1` (December 8, 2026 — audited against live `codetables.de` + 14 contemporary 2026 arXiv/GitHub/Zenodo releases, `457` external cells tracked)
+**Hardware:** one desktop workstation (AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 5070 Ti)  
+**Release:** `v2.0.2` (December 8, 2026). This release changes no code record. It corrects the descriptions, credits and claims of `v2.0.1`; see [What changed in v2.0.2](#what-changed-in-v202).
 
 ---
 
-## Executive Summary — Strict Two-Tier Evidence Separation
+## What this is
 
-Across all seven finite fields tracked on [`codetables.de`](http://www.codetables.de/BKLC/index.html) (`GF(2)`, `GF(3)`, `GF(4)`, `GF(5)`, `GF(7)`, `GF(8)`, `GF(9)`), our algebraic search and exact-verification pipeline produced **`1,324`** table-improving linear codes. After auditing against **`14` contemporary 2026 arXiv, GitHub, and Zenodo releases** (`457` external cells, including Li–Li–Sun `arXiv:2612.07669`, Duplichan `arXiv:2612.07889`, Seddas et al. `arXiv:2609.37056`, and `nondoli11/classical-code-records` pushed Dec 8, 2026), **`72`** independently rediscovered overlapping cells are explicitly excluded and credited, leaving **`1,252` strictly unique improvements** separated cleanly into two verification tiers:
+Generator matrices for **`1,252`** `(q, n, k)` cells where the stated minimum distance is above the lower bound in our December 2026 snapshot of [`codetables.de`](http://www.codetables.de/BKLC/index.html), over the seven fields that table covers.
 
-| Evidence Tier | Count | Fields | Verification Standard | Primary Package |
+| Evidence tier | Count | Fields | How the distance was checked | Folder |
 | :--- | :---: | :--- | :--- | :--- |
-| **Tier 1 — Magma Certified (`codetables.de` submission)** | **338** *(332 independent + 6 credited ext.)* | All 7 (`GF(2)`–`GF(9)`) | **Official Magma V2.30-1 `MinimumWeight` + `NumberOfWords` (`338/338` SHA-256 `PASS`)** | [`submissions/tier1_magma_verified/`](submissions/tier1_magma_verified/README.md) |
-| **Tier 2A — Dual-Program Independent Exact Proofs** | **362** | `GF(8)` (`k=13..59`), `GF(9)` (`k=12..32`) | Two zero-shared-code exact provers (AVX-512 BZ + independent staircase/enumerator); **above online Magma 120s limit** | [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) |
-| **Tier 2B — Single-Program GPU/BZ Exact Proofs** | **552** | `GF(8)` (`k=13..59`), `GF(9)` (`k=12..32`) | Bit-sliced RTX 5070 Ti CUDA exact Brouwer–Zimmermann & Ore-ring provers; **above online Magma 120s limit** | [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) |
-| **Total Strictly Unique** | **1,252** | All 7 fields | `0` overlaps across `codetables.de` + all `14` 2026 releases (`72` overlaps excluded) | [`submissions/zenodo/`](submissions/zenodo/) |
+| **Tier 1 — Magma** | **338** | all 7 | `MinimumWeight` and `NumberOfWords` in Magma V2.30-1, on the public online calculator. 332 are built from our own parent codes; 6 extend a matrix published by someone else and are credited as such. | [`submissions/tier1_magma_verified/`](submissions/tier1_magma_verified/README.md) |
+| **Tier 2A — two of our programs** | **362** | `GF(8)`, `GF(9)` | Two separately written programs agree. In most cases both rest on the same theorem, so they guard against coding errors only. Not checked in Magma. | [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) |
+| **Tier 2B — one of our programs** | **552** | `GF(8)`, `GF(9)` | One GPU program. Not checked in Magma. | [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) |
+| **Total** | **1,252** | | | |
 
-> **Why Tier 1 and Tier 2 Are Strictly Separated:** We do not hold a local commercial Magma license; all official Magma verification ran on the public University of Sydney **Magma V2.30-1** online calculator, which enforces a hard **120-second CPU runtime ceiling**. Every single code inside that window (`GF(2)`–`GF(7)`, `GF(8)` at $k \le 12$ plus short $k=13,14$, and `GF(9)` at $k \le 11$ plus short $k=17,18$) passed Magma V2.30-1 and sits in **Tier 1**. Higher-dimension `GF(8)` ($k = 13..59$) and `GF(9)` ($k = 12..32$) codes exceed the 120s online calculator ceiling and are archived cleanly in **Tier 2** with complete generator matrices and open verifier source for independent local-Magma audit.
+## What it is not
+
+Please read these before citing a number from this repository.
+
+1. **No new theorem and no construction claimed as new.** The searches apply constructions from the literature. The theorem that makes the Tier-2 distance proofs possible is Scott Duplichan's staircase theorem for cyclic codes (2026). Details and references are in [`docs/PRIOR_ART_AND_CREDITS.md`](docs/PRIOR_ART_AND_CREDITS.md).
+2. **Only 338 of the 1,252 have been checked by an established tool.** The other 914 rest on programs written for this project that nobody outside it has reviewed. The online Magma calculator stops after 120 seconds and we have no Magma licence, which is why those 914 were not run through it.
+3. **For 103 of the 914 Tier-2 records, the stored matrix is not the code the record describes.** An audit on December 8, 2026 found this. For 98 the stored matrix is still covered by a standard rule from another record, one was proved again directly, and 4 stored matrices are unverified, with replacement matrices supplied. No cell is withdrawn. See [`LABEL_AUDIT.md`](submissions/tier2_custom_verified/LABEL_AUDIT.md).
+4. **A cell is not a new code.** Many records are one parent code shortened, punctured or extended, which `codetables.de` derives by itself once it has the parent. In Tier 2, 322 records are a parent and 493 are derived from one.
+5. **"Above the table" means above our snapshot.** The table changes. Four Tier-2 records are marked "NOT A FIRST" because Brouwer's 2007 table already listed their distance. We did not make that comparison for every cell.
+6. **Tier-2 distances are lower bounds.** A codeword of weight exactly `d` is stored for 358 of the 914 Tier-2 records.
+7. **Comparison with other 2026 work covers what we tracked.** We dropped `72` of our cells because one of the releases listed in [`docs/PRIOR_ART_AND_CREDITS.md`](docs/PRIOR_ART_AND_CREDITS.md) already had the same or a better distance. Other releases may exist that we did not see.
+8. **Nothing here is peer reviewed.**
 
 ---
 
-## Technique-to-Results Summary
+## Results by search family
 
-Full breakdown, mathematical summaries, and headline records live in **[`TECHNIQUE_TO_RESULTS.md`](TECHNIQUE_TO_RESULTS.md)**.
+The family names are working names for search programs, and the numbers match the `technique` field of the record files (there is no family 2). The breakdown and a short description of each are in [`TECHNIQUE_TO_RESULTS.md`](TECHNIQUE_TO_RESULTS.md).
 
-| Technique Family | Fields | Tier 1 (Magma `PASS`) | Tier 2 (2A / 2B) | Total Unique | Primary Implementation |
+| Search family | Fields | Tier 1 (Magma) | Tier 2 (2A / 2B) | Total | Code |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **1a. Ore-Ring Skew-Quasi-Cyclic (`F_q[x;theta]/(x^m-1)`)** | `GF(8)`, `GF(9)` | **116** | **836** (`292` / `544`) | **952** | `engines/ore_skew/` |
-| **1b. Ore-Ring Skew-Negacyclic (`F_q[x;theta]/(x^m+1)`)** | `GF(9)` | **4** | **3** (`1` / `2`) | **7** | `engines/ore_skew/zen5_skew_hunter.rs`, `engines/ore_skew/ore_ideals/sqn9.py` |
-| **2. Cyclic-Prefix BZ & Construction X/XX Campaigns** | `GF(5)`, `GF(8)`, `GF(9)` | **1** | **73** (`69` / `4`) | **74** | `engines/lifting/gf8_campaign.py`, `verifiers/cyclic_bz/` |
-| **3. Quadratic Sections, Relative-Trace & Projective Geometry** | `GF(2)`–`GF(5)`, `GF(7)`, `GF(9)` | **88** | 0 | **88** | `engines/algebraic_geometry/quadratic_sections/` |
-| **4. Pauli–Gabor & Weyl–Heisenberg Orbit Codes** | `GF(8)` | **18** | 0 | **18** | `engines/algebraic_geometry/pauli_gabor/` |
-| **5. Odd-Characteristic Planar / PN-Function Codes** | `GF(3)` | **3** | 0 | **3** | `submissions/tier1_magma_verified/tier1_gf3.json` |
-| **6. Abelian & Non-Abelian Group-Algebra Codes** | `GF(4)` | **7** | 0 | **7** | `engines/group_algebras/` |
-| **7. CRT Weight-Table QC/QT + Construction X & Column Uplift** | `GF(2)`–`GF(5)`, `GF(7)`, `GF(8)` | **95** | **2** (`0` / `2`) | **97** | `engines/crt_qt/`, `engines/lifting/` |
-| **8. Extensions of External Published Parents (Credited)** | `GF(3)`, `GF(4)` | **6** | 0 | **6** | `engines/lifting/chain_lift.py` (5 `GF(4)` from I. Bolívar Centeno incl. Y1 `[191,13,120]_4`; 1 `GF(3)` from `codetables.de`) |
-| **TOTAL** | **All 7 fields** | **338** | **914** (`362` / `552`) | **1,252** | [`verifiers/verify_submissions.py`](verifiers/verify_submissions.py) |
+| **1a. Skew quasi-cyclic codes** (`F_q[x;theta]/(x^m-1)`) | `GF(8)`, `GF(9)` | **116** | **836** (`292` / `544`) | **952** | `engines/ore_skew/` |
+| **1b. Skew negacyclic codes** (`F_q[x;theta]/(x^m+1)`) | `GF(9)` | **4** | **3** (`1` / `2`) | **7** | `engines/ore_skew/zen5_skew_hunter.rs`, `engines/ore_skew/ore_ideals/sqn9.py` |
+| **3. Cyclic codes with Construction X/XX** | `GF(5)`, `GF(8)`, `GF(9)` | **1** | **73** (`69` / `4`) | **74** | `engines/lifting/gf8_campaign.py`, `verifiers/cyclic_bz/` |
+| **4. "Quadratic sections", relative trace, projective geometry** | `GF(2)`–`GF(5)`, `GF(7)`, `GF(9)` | **88** | 0 | **88** | `engines/algebraic_geometry/quadratic_sections/` |
+| **5. "Pauli–Gabor" (Heisenberg group orbit) codes** | `GF(8)` | **18** | 0 | **18** | `engines/algebraic_geometry/pauli_gabor/` |
+| **6. Codes from planar functions** | `GF(3)` | **3** | 0 | **3** | `submissions/tier1_magma_verified/tier1_gf3.json` |
+| **7. Group-algebra codes** | `GF(4)` | **7** | 0 | **7** | `engines/group_algebras/` |
+| **8. Quasi-cyclic / quasi-twisted search with Construction X and column extension** | `GF(2)`–`GF(5)`, `GF(7)`, `GF(8)` | **95** | **2** (`0` / `2`) | **97** | `engines/crt_qt/`, `engines/lifting/` |
+| **9. Extensions of matrices published by others (credited)** | `GF(3)`, `GF(4)` | **6** | 0 | **6** | `engines/lifting/chain_lift.py` (5 `GF(4)` from I. Bolívar Centeno; 1 `GF(3)` from a `codetables.de` construction) |
+| **Total** | | **338** | **914** (`362` / `552`) | **1,252** | |
 
-### Field-by-Field Scoreboard
+### By field
 
-| Field | Tier 1 (Magma `PASS`) | Tier 2A (Dual Prover) | Tier 2B (GPU/BZ) | Strictly Unique | Independently Rediscovered (Excluded) |
+| Field | Tier 1 (Magma) | Tier 2A | Tier 2B | Total | Our cells dropped because another 2026 release has them |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`GF(2)`** | **28** | 0 | 0 | **28** | 46 *(33 Li–Li–Sun, 13 Abirached)* |
 | **`GF(3)`** | **91** | 0 | 0 | **91** | 0 |
 | **`GF(4)`** | **65** | 0 | 0 | **65** | 11 *(Bolívar Centeno)* |
-| **`GF(5)`** | **6** | 0 | 0 | **6** | 3 *(Patankar / `vidigoat`)* |
+| **`GF(5)`** | **6** | 0 | 0 | **6** | 3 *(Patankar)* |
 | **`GF(7)`** | **9** | 0 | 0 | **9** | 3 *(Cochinescu)* |
-| **`GF(8)`** | **102** | 241 | 536 | **879** | 4 *(`nondoli11`, Dec 8)* |
-| **`GF(9)`** | **37** | 121 | 16 | **174** | 5 *(`nondoli11`, Dec 8)* |
-| **TOTAL** | **338** | **362** | **552** | **1,252** | **72** |
+| **`GF(8)`** | **102** | 241 | 536 | **879** | 4 *(`nondoli11`)* |
+| **`GF(9)`** | **37** | 121 | 16 | **174** | 5 *(`nondoli11`)* |
+| **Total** | **338** | **362** | **552** | **1,252** | **72** |
 
 ---
 
-## Quick Verification
+## Checking the records yourself
 
 ```bash
-# 1. Run the zero-dependency integrity, SHA-256, Magma-certificate, and prior-art self-check:
+# 1. File integrity and bookkeeping: checksums, matrix shapes, comparison with the
+#    table snapshot and the registry of 2026 releases. It computes no minimum distance.
 python verifiers/verify_submissions.py
 
-# 2. Replay Tier-1 records in official Magma (fast — all 338 already Magma V2.30-1 PASS):
+# 2. Tier 1 in Magma (these are the runs we made on the online calculator):
 magma submissions/tier1_magma_verified/magma_scripts/verify_tier1_gf8.m
 cd submissions/tier1_magma_verified/magma_scripts && magma verify_all_tier1.m
 
-# 3. Separately verify Tier-2 custom-prover records on a local licensed Magma installation:
+# 3. Tier 2 in Magma, on a licensed installation. We have not been able to run these.
 magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf9.m
 magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf8.m
+
+# 4. The Tier-2 label audit (needs NumPy):
+python verifiers/label_audit/audit_labels.py .
 ```
 
 ---
 
-## Repository Layout
+## Repository layout
 
-| Directory / File | Contents |
+| Directory / file | Contents |
 | :--- | :--- |
-| [`submissions/tier1_magma_verified/`](submissions/tier1_magma_verified/README.md) | `codetables.de` submission package: `338` Magma V2.30-1 `PASS` JSON datasets, standalone `.m` verification scripts, SHA-256 Magma certificates, and `SHA256SUMS.txt` |
-| [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) | Higher-dimension `GF(8)` (`777`) and `GF(9)` (`137`) generator matrices above online Magma's 120s limit, with Tier 2A/2B metadata and `SHA256SUMS.txt` |
-| [`submissions/zenodo/`](submissions/zenodo/) | Zenodo `v2.0.0` metadata and release checksums |
-| [`data/`](data/) | Reference `codetables.de` snapshots (`data/codetables/`), 14-source 2026 external floor registry (`data/external_bounds_2026.json`), and official Magma V2.30-1 SHA-256 certificate database (`data/magma_status.json`) |
-| [`engines/ore_skew/`](engines/ore_skew/) | Zen 5 AVX-512 (`zen5_skew_hunter.rs`) and Blackwell CUDA (`blackwell_skew89_sa.rs`, `blackwell_cap_hunter.rs`) Ore-ring skew-QC / skew-negacyclic search engines and ideal generators (`ore_ideals/`) |
-| [`engines/crt_qt/`](engines/crt_qt/) | Rust + AVX-512 + Blackwell CUDA CRT weight-table QC/QT + Construction X engines (`gf2_hunter/`, `gfq_hunter/`) |
-| [`engines/algebraic_geometry/`](engines/algebraic_geometry/) | Quadratic sections, relative-trace, projective geometry (`quadratic_sections/`), and Pauli–Gabor orbit constructions (`pauli_gabor/`) |
-| [`engines/group_algebras/`](engines/group_algebras/) | Abelian and non-abelian Frobenius group-algebra ideal search (`abelian_probe.py`, `nonabelian_group_codes.py`) |
-| [`engines/lifting/`](engines/lifting/) | Exact column uplift (`uplift_scan.py`, `chain_lift.py`, `shorten_lift.py`) and cyclic Construction X/XX campaigns (`gf8_campaign.py`, `gf8_constructions.py`) |
-| [`verifiers/`](verifiers/) | One-command integrity verifier (`verify_submissions.py`), ANSI-C independent verifiers (`ansi_c/`), dual-program cyclic-prefix BZ / staircase provers (`cyclic_bz/`), and bit-sliced CPU/CUDA Ore-ring provers (`skew_provers/`) |
-| [`docs/`](docs/) | Algorithmic overview & closed negative censuses ([`APPROACHES.md`](docs/APPROACHES.md)) and 2026 prior-art credits ([`PRIOR_ART_AND_CREDITS.md`](docs/PRIOR_ART_AND_CREDITS.md)) |
-| [`TECHNIQUE_TO_RESULTS.md`](TECHNIQUE_TO_RESULTS.md) | Master technique-to-results table and per-family methodology summary |
+| [`submissions/tier1_magma_verified/`](submissions/tier1_magma_verified/README.md) | The `338` Magma-checked records, standalone `.m` scripts, and the record of the Magma results |
+| [`submissions/tier2_custom_verified/`](submissions/tier2_custom_verified/README.md) | The `914` records checked only with our programs (`777` over `GF(8)`, `137` over `GF(9)`), the label audit, and `.m` scripts for anyone with a Magma licence |
+| [`submissions/zenodo/`](submissions/zenodo/) | Metadata and checksums of the Zenodo deposit `v2.0.0`, kept as deposited |
+| [`data/`](data/) | `codetables.de` snapshots, the registry of 2026 releases we compared against, and our record of Magma results |
+| [`engines/`](engines/) | Search programs, by family |
+| [`verifiers/`](verifiers/) | The integrity script, the Tier-2 distance provers (`skew_provers/`, `cyclic_bz/`), independent C checkers (`ansi_c/`), and the label audit scripts (`label_audit/`) |
+| [`docs/`](docs/) | [`PRIOR_ART_AND_CREDITS.md`](docs/PRIOR_ART_AND_CREDITS.md): whose ideas this uses and what is ours. [`APPROACHES.md`](docs/APPROACHES.md): how the searches work and where they found nothing |
+| [`TECHNIQUE_TO_RESULTS.md`](TECHNIQUE_TO_RESULTS.md) | Counts by search family |
 
 ---
 
-## Authorship, AI Collaboration Disclosure & License
+## What changed in v2.0.2
 
-- **Author:** **Joseph Ryan Crawford**, Independent Researcher (`joseph.r.crawford@gmail.com`).
-- **Zenodo Archive DOI:** [10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836) (`v2.0.0`, updating `v1.0.0` [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345)).
-- **AI Collaboration Disclosure:** Conducted under human mathematical direction in collaboration with frontier AI models (**Google Gemini**, **Anthropic Claude**, and **OpenAI Codex**) for cross-domain algebraic synthesis, Rust/AVX-512/Blackwell CUDA engineering, and independent prior-art auditing. Every Tier-1 record is independently certified by official Magma V2.30-1; every Tier-2 record is accompanied by explicit generator matrices and open verifier source.
-- **License:** MIT License ([`LICENSE`](LICENSE)).
+No generator matrix, record file or count changed. The changes are to what the repository says about them.
+
+- Scott Duplichan's staircase theorem is credited as the basis of the Tier-2 proofs. Earlier text said his work "inspired" ours.
+- "Two zero-shared-code exact provers" is replaced by what is true: two separately written programs that, in most cases, rest on the same theorem.
+- The Tier-2 label audit is added ([`LABEL_AUDIT.md`](submissions/tier2_custom_verified/LABEL_AUDIT.md), `label_audit.json`, `verifiers/label_audit/`).
+- Three author names in the credits were wrong and are fixed (Sebastian Cochinescu; Amal Seddas; Yang Li, Shitao Li and Zhonghua Sun). Two tracked releases that were missing from the credits table are added (Polloli, Bendkule).
+- Words such as "strictly unique", "official", "breakthrough" and "world record" are removed. So is "independently rediscovered" for the dropped cells, since the files here cannot show how a cell was found.
+- The Zenodo deposit `v2.0.0` ([10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836)) was made before these corrections and still carries the old descriptions.
+
+## Authorship, use of AI, licence
+
+- **Author:** Joseph Ryan Crawford, Independent Researcher (`joseph.r.crawford@gmail.com`).
+- **Zenodo:** [10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836) (`v2.0.0`, which replaced `v1.0.0`, [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345)).
+- **Use of AI:** the search programs, the provers and most of the text in this repository were written by AI models (Google Gemini, Anthropic Claude, OpenAI Codex) working under the author's direction. The corrections in `v2.0.2` come from an audit also done with an AI model.
+- **Licence:** MIT ([`LICENSE`](LICENSE)).

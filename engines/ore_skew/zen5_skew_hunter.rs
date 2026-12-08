@@ -4,7 +4,7 @@
 //   - GF(8): k <= 12, n <= 128
 //   - GF(9): k <= 10, n <= 128
 //
-// Core algorithmic & microarchitectural breakthroughs over deep8r / deep9q / deep9n:
+// Changes over deep8r / deep9q / deep9n:
 //   1. ALGEBRAIC SYSTEMATIC-IDEAL SHORTCUT:
 //        Since right-multiplication by q_b in R_m is left GF(q)-linear, RREF'ing Block 0
 //        (the ideal I = R_m*g) ONCE into systematic basis a_0..a_{k-1} immediately puts

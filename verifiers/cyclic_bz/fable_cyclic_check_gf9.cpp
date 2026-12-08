@@ -1,3 +1,8 @@
+// Credit: the staircase bound used in this file (some rotation of a word of weight <= F has at most
+// floor(F*L/n) nonzeros in every prefix of length L) is due to Scott Duplichan: "An Exact
+// Minimum-Distance Algorithm for Binary Cyclic Codes" (2026) and "cyclicSearch: Theory of Operation",
+// Theorem 2.2 (Zenodo 10.5281/zenodo.24792742).  This file applies it over a larger field and, where
+// stated, to skew-cyclic codes.  See docs/PRIOR_ART_AND_CREDITS.md.
 // Independent exhaustive lower-bound check for cyclic and constacyclic codes over GF(9), length <= 136.
 // GF(9) version of fable_cyclic_check2.cpp (same method, byte arithmetic instead of bit slices).
 //

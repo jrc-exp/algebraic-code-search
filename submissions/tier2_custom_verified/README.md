@@ -1,51 +1,65 @@
-# Tier 2 Archive: 914 Custom-Prover Verified Linear Codes (`GF(8)` & `GF(9)`)
+# Tier 2 Archive: 914 Linear Codes Checked Only With Our Own Programs (`GF(8)` & `GF(9)`)
 
 **Author:** Joseph Ryan Crawford (Independent Researcher, `joseph.r.crawford@gmail.com`)  
-**Date:** 2026-12-08  
-**Important Evidence Notice:** None of the codes in this folder are claimed as official Magma `MinimumWeight` certifications. They are strictly separated from [`../tier1_magma_verified/`](../tier1_magma_verified/README.md) (`337` official Magma V2.30-1 `PASS` codes).
+**Date:** 2026-12-08
+
+**Read this first.**
+
+- Nothing in this folder has been run through Magma's `MinimumWeight`. These records are kept apart from [`../tier1_magma_verified/`](../tier1_magma_verified/README.md) (`338` codes that have) for that reason.
+- The distances here are lower bounds, `d >=` the stated value, from programs written for this project. Those programs have not been reviewed by anyone outside it.
+- An audit on 2026-12-08 found that for **103 of the 914 records the stored matrix is not the code the record describes**. See [`LABEL_AUDIT.md`](LABEL_AUDIT.md). Four stored matrices are unverified; replacement matrices for those four cells are in [`label_audit.json`](label_audit.json).
 
 ---
 
-## Why Online Magma V2.30-1 Could Not Certify These Codes
+## Why these codes were not checked in Magma
 
-All Tier-1 verification in this project was performed on the public University of Sydney **Magma V2.30-1** online calculator, which enforces a hard **120-second CPU time limit** and memory cap per invocation (we do not hold a local commercial Magma license).
+All Magma runs in this project used the public University of Sydney **Magma V2.30-1** online calculator, which stops a job after **120 seconds** of CPU time. We do not have a Magma licence.
 
-We empirically measured Magma V2.30-1's exact `MinimumWeight` ceiling on our codes:
+| Field | Where the online calculator finished `MinimumWeight` on our codes | Tier-2 `k` range | Codewords up to scalars, `(q^k - 1)/(q - 1)` |
+| :--- | :--- | :---: | :--- |
+| **`GF(8)`** | `k <= 11` (all `n <= 128`), `k = 12` (`n <= 119`), and some short `k = 13..14` | **`k = 13..59`** (`777` codes) | `7.85e10` (`k=13`) up to `2.7e52` (`k=59`) |
+| **`GF(9)`** | `k <= 9` (all `n <= 128`), some short `k = 10..11` and `k = 17..18` | **`k = 12..32`** (`137` codes) | `3.53e10` (`k=12`) up to `4.2e29` (`k=32`) |
 
-| Field | Empirical Online Magma V2.30-1 `MinimumWeight` Ceiling | Tier-2 `k` Range in This Archive | Projective Codeword Space `(q^k - 1)/(q - 1)` | Why Online Magma Times Out |
-| :--- | :--- | :---: | :--- | :--- |
-| **`GF(8)`** | `k <= 11` (all `n <= 128`, `0.3–30 s`), `k = 12` (`n <= 119`, `18–63 s`), and short `k = 13..14` | **`k = 13..59`** (`777` codes) | `7.85e10` (`k=13`) up to `2.7e52` (`k=59`) | Beyond the 120s online boundary, Brouwer–Zimmermann information-set enumeration in the online sandbox times out before lower bound meets upper bound. |
-| **`GF(9)`** | `k <= 9` (all `n <= 128`, `0.4–30 s`), short `k = 10..11`, and short `k = 17..18` | **`k = 12..32`** (`137` codes) | `3.53e10` (`k=12`) up to `4.2e29` (`k=32`) | Same 120s online calculator ceiling; `MinimumWeight` cannot close the BZ gap in 120s, though Magma confirms `Length`, `Dimension`, `Rank`, and attaining-word membership in `< 0.2 s`. |
-
-There is **zero `(q, n, k)` overlap** between Tier 1 and Tier 2: every single code discovered inside online Magma's 120-second runtime envelope was certified in Magma V2.30-1 and placed in Tier 1.
+No `(q, n, k)` cell is in both tiers. Every code that finished inside the 120-second limit is in Tier 1.
 
 ---
 
-## How These Codes Were Independently Verified (Sub-Tiers 2A and 2B)
+## How the distances were checked
 
-Rather than reporting unverified heuristic bounds, every code in this archive was proven by custom exact bit-sliced Brouwer–Zimmermann / exhaustive provers on local hardware (AMD Ryzen 7 9800X3D Zen 5 AVX-512 + NVIDIA RTX 5070 Ti Blackwell CUDA), and further split into two transparency sub-tiers:
+The provers work only on codes with a cyclic-type symmetry: cyclic, skew-cyclic and skew quasi-cyclic codes. They rest on the **staircase theorem**: a word of weight at most `F` in such a code has a rotation in which every prefix of length `L` holds at most `floor(F*L/n)` nonzero symbols. This theorem is Scott Duplichan's (binary cyclic codes, 2026); see [`docs/PRIOR_ART_AND_CREDITS.md`](../../docs/PRIOR_ART_AND_CREDITS.md). Our programs apply it over `GF(8)` and `GF(9)` and to skew-cyclic codes, where the rotation is followed by the Frobenius map and still moves supports by one place.
 
-| Sub-Tier | `GF(8)` | `GF(9)` | Total | Prover Architecture & Audit Trail |
+Records that are not themselves symmetric are tied to a symmetric parent by a standard rule (shortening, puncturing, appended columns, Construction X) stated in the record's `provenance` text.
+
+| Sub-tier | `GF(8)` | `GF(9)` | Total | What it means |
 | :--- | :---: | :---: | :---: | :--- |
-| **Tier 2A — Dual-Program Independent Exact Proofs** | **241** | **121** | **362** | Proven independently by **two zero-shared-code exact provers** (e.g., AVX-512 bit-sliced cyclic-prefix Brouwer–Zimmermann `verifiers/cyclic_bz/verify_gf8_cyclic.cpp` / `verifiers/skew_provers/skew_verify*.rs` + independent zero-forcing staircase / message-enumeration provers `verifiers/cyclic_bz/fable_cyclic_check*.cpp`, `verifiers/skew_provers/stair*.cpp`), plus raw-matrix recipe re-derivation with mutation tests (`40/40` `GF(8)`, `32/32` `GF(9)` caught) and Magma rank/attaining-word membership checks. |
-| **Tier 2B — Single-Program GPU/BZ Exact Proofs** | **536** | **16** | **552** | Proven by custom bit-sliced RTX 5070 Ti CUDA Brouwer–Zimmermann & exhaustive Ore-ring provers (`verifiers/skew_provers/skew_gpu_prover*.rs`, `engines/ore_skew/ore_ideals/`), cross-validated against Magma V2.30-1 on lower-dimension test cases (`0` discrepancies across all validation checks), plus Magma closure/rank checks. |
-| **Total Tier 2** | **777** | **137** | **914** | Complete `k x n` generator matrices included in `tier2_gf8_777.json` and `tier2_gf9_137.json`. |
+| **Tier 2A — two programs** | **241** | **121** | **362** | Two separately written programs gave the same answer for the labelled code. For the skew-cyclic and skew quasi-cyclic records the two programs are `verifiers/skew_provers/stair*.cpp` and `skew_verify*.rs`. They share no code, but **both rest on the same staircase theorem**, one walking the coordinates from the left and the other from the right. They guard against a programming error, not against an error in the shared argument. The same holds for the `GF(9)` cyclic Construction X/XX records (`verifiers/cyclic_bz/fable_cyclic_check_gf9.cpp` and `fable_cyclic_check_gf9_b.cpp`: two enumerations, one theorem). Only for the `GF(8)` cyclic Construction X/XX records do the two programs use different arguments: `verify_gf8_cyclic.cpp` enumerates on an information set with the classical one-window bound, and `fable_cyclic_check2.cpp` uses the staircase. |
+| **Tier 2B — one program** | **536** | **16** | **552** | One program, `verifiers/skew_provers/skew_gpu_prover*.rs`, a GPU version of the same staircase search. The campaign notes say it was compared with Magma V2.30-1 on smaller codes that Magma could finish, with no disagreement; those test runs are not in this repository. Each record here has a single run of a single program behind it. |
+| **Total** | **777** | **137** | **914** | Full `k x n` generator matrices are in `tier2_gf8_777.json` and `tier2_gf9_137.json`. |
+
+The sub-tier describes the proof of the code the record names. For the 103 records in the label audit, the stored matrix is a different code, and 37 of those carry the Tier 2A flag.
+
+### What a record does and does not contain
+
+- `d` is a lower bound. `distance_exact` is `true` on 856 records, but a codeword of weight exactly `d` is stored for only 358; for the others the files support `d >=` the value and nothing more.
+- `A_d` is empty on every Tier-2 record.
+- Four records say **"NOT A FIRST"** in their `provenance` (`[74,43,18]_8`, `[75,44,18]_8`, `[76,45,18]_8`, `[77,46,18]_8`): Brouwer's table of 2007 listed that distance and the current `codetables.de` table does not. They are explicit codes for a value that was once listed. They are counted in the 914.
+- 322 records are a parent code itself, 493 are a parent shortened, punctured or padded, and 99 are described in other ways (mostly the cyclic Construction X/XX campaign). A table such as `codetables.de` derives shortened and punctured neighbours from a parent by itself, so the number of separate new codes is well below 914.
 
 ## Field Representations
 
 - **`GF(8)`:** `ext<GF(2) | x^3 + x + 1>`, digit `0..7` = `c0 + 2*c1 + 4*c2` for `c0 + c1*w + c2*w^2`.
 - **`GF(9)`:** `ext<GF(3) | x^2 + 2*x + 2>` (`t^2 = t + 1`), digit `0..8` = `c0 + 3*c1` for `c0 + c1*t`.
 
-## Ready-to-Run Local-Magma Verification Scripts
+## Magma scripts for a licensed installation
 
-Standalone Magma scripts (using the exact same compact encoding and field polynomials as Tier 1, sorted by `(k, n)` ascending so the lowest-dimension cases just beyond the online 120s boundary verify first) are included in `magma_scripts/`:
+`magma_scripts/` holds standalone scripts with the same encoding and field polynomials as Tier 1, sorted by `(k, n)` so the smallest cases run first:
+
 - `magma_scripts/verify_tier2_gf8.m` (`777` codes, `GF(8)`, `k = 13..59`)
 - `magma_scripts/verify_tier2_gf9.m` (`137` codes, `GF(9)`, `k = 12..32`)
 
 ```bash
-# On a local licensed Magma installation (separate from the fast Tier-1 scripts):
 magma magma_scripts/verify_tier2_gf9.m
 magma magma_scripts/verify_tier2_gf8.m
 ```
 
-Every generator matrix in `tier2_gf8_777.json`, `tier2_gf9_137.json`, and `magma_scripts/` is self-contained and ready for third-party verification by researchers with local licensed Magma, GAP/GUAVA, or independent GPU provers. Any code promoted via local Magma `MinimumWeight` can be moved cleanly into Tier 1.
+We have no licence, so we have not run these scripts, and the larger dimensions may be out of reach for Magma as well. A Magma run on the stored matrices is the check that would settle the label audit, and any record it confirms belongs in Tier 1.

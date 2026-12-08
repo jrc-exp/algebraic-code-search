@@ -13,7 +13,7 @@ Why GPU Exact-(d_min, A_d) SA beats CPU random sampling here:
   exact (d_min, -A_d) across up to 24 diverse full-rank Ore-ring ideals per cell, smoothly
   driving A_d -> 0 to punch d -> d + 1 / d + 2!
 
-Every emitted HIT is ALREADY exact-verified, immediately certified in official Magma V2.30-1
+Every emitted HIT is ALREADY exact-verified, immediately certified in Magma V2.30-1 (online calculator)
 (`MinimumWeight` + `NumberOfWords`), hashed into `magma_status.json`, cascaded across all
 beating elementary neighbors (shorten/puncture/pad), and persisted to
 `records_wild_gf{8,9}_gpusa_t1.json` (auto-ingested by dashboard_server.py as Tier-1).
