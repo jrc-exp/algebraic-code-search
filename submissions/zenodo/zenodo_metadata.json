@@ -2,6 +2,9 @@
   "title": "New Best-Known Linear Codes over GF(2)-GF(9): 337 Official Magma V2.30-1 Certified Records and 914 Higher-Dimension Custom-Prover Records",
   "upload_type": "dataset",
   "version": "2.0.0",
+  "doi": "10.5281/zenodo.24972836",
+  "url": "https://zenodo.org/records/24972836",
+  "repository": "https://github.com/jrc-exp/algebraic-code-search",
   "publication_date": "2026-12-08",
   "creators": [
     {

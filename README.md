@@ -92,6 +92,6 @@ magma submissions/tier2_custom_verified/magma_scripts/verify_tier2_gf8.m
 ## Authorship, AI Collaboration Disclosure & License
 
 - **Author:** **Joseph Ryan Crawford**, Independent Researcher (`joseph.r.crawford@gmail.com`).
-- **Zenodo Archive DOI:** [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345).
+- **Zenodo Archive DOI:** [10.5281/zenodo.24972836](https://doi.org/10.5281/zenodo.24972836) (`v2.0.0`, updating `v1.0.0` [10.5281/zenodo.24865345](https://doi.org/10.5281/zenodo.24865345)).
 - **AI Collaboration Disclosure:** Conducted under human mathematical direction in collaboration with frontier AI models (**Google Gemini**, **Anthropic Claude**, and **OpenAI Codex**) for cross-domain algebraic synthesis, Rust/AVX-512/Blackwell CUDA engineering, and independent prior-art auditing. Every Tier-1 record is independently certified by official Magma V2.30-1; every Tier-2 record is accompanied by explicit generator matrices and open verifier source.
 - **License:** MIT License ([`LICENSE`](LICENSE)).
